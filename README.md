@@ -1,93 +1,19 @@
-# Digital Brain — Portfolio
+# akshayxcode.com
 
-A living portfolio, learning log, and personal journal built with [Quartz v4](https://quartz.jzhao.xyz). Written in Obsidian, deployed via Git.
+Personal site of Akshay Patel. Built with [Astro](https://astro.build), no client-side JavaScript, deployed on Vercel.
 
----
+```sh
+npm ci
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
+```
 
-## How to Add Content
+## Where things live
 
-All content lives in the `content/` folder as Markdown files. Drop a file in the right section and push — the site rebuilds automatically.
-
-### Sections
-
-| Folder | Purpose |
+| Path | What |
 |---|---|
-| `content/projects/` | Technical builds with architecture and logs |
-| `content/learning/` | Atomic TIL notes and snippets |
-| `content/blogs/` | Long-form articles |
-| `content/off-grid/` | Hobbies, hardware hacks, personal entries |
-
-### Using Templates
-
-Copy a template from `templates/` into the relevant section and fill it in:
-
-```bash
-# New project entry
-cp templates/engineering-project.md content/projects/my-project.md
-
-# New off-grid entry
-cp templates/off-grid-entry.md content/off-grid/my-entry.md
-```
-
-### Frontmatter Fields
-
-Every file needs this at the top:
-
-```yaml
----
-title: "Your Title"
-date: YYYY-MM-DD
-tags:
-  - tag-name
-draft: false   # set to true to hide from the site
----
-```
-
-### Linking Between Notes
-
-Use `[[wikilinks]]` to connect notes — these build the interactive graph:
-
-```markdown
-See also: [[projects/my-project|My Project]]
-```
-
----
-
-## How to Remove Content
-
-Delete the file and push:
-
-```bash
-rm content/blogs/old-post.md
-git add .
-git commit -m "remove: old blog post"
-git push
-```
-
-Any wikilinks pointing to the deleted file will show as broken nodes in the graph — search for `[[filename]]` across your vault and remove those references too.
-
----
-
-## Local Preview
-
-```bash
-npx quartz build --serve
-# → http://localhost:8080
-```
-
----
-
-## Deploy
-
-Every `git push` to `main` triggers a Vercel deployment to:
-
-**https://akshayxcode.com**
-
----
-
-## Tech Stack
-
-- [Quartz v4](https://quartz.jzhao.xyz) — static site generator
-- [Obsidian](https://obsidian.md) — writing environment
-- Vercel — hosting
-- Custom domain — akshayxcode.com
+| `src/content/projects/*.md` | Project write-ups. Frontmatter sets the title, summary, headline result, stack, repo link, order, and `featured` (shown on the home page). |
+| `src/content/writing/*.md` | Posts. `draft: true` hides a post; the Writing link appears once at least one post is published. |
+| `src/data/profile.ts` | Contact details, experience, education, skills, and the "Smaller things" list. |
+| `public/resume.pdf` | Optional. When present, the Résumé page and footer link to it. |
+| `public/images/` | Figures used in write-ups. |

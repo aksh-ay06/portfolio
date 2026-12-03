@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { profile } from "../data/profile";
+---
+
+<Base title="About" description="About Akshay Patel: background, what he works on, and how to get in touch.">
+  <h1>About</h1>
+  <div class="prose">
+    <p>
+      I started in chemical engineering, moved to industrial engineering for my master's at West Virginia
+      University, and ended up in machine learning. The thread through all three is the same: take messy
+      operational data and turn it into a decision someone can defend.
+    </p>
+    <p>
+      That background shows in how I work. I care less about the model than about the evaluation around it:
+      splits that match how the system will be used, baselines that are actually tuned, confidence intervals
+      instead of single numbers, and decisions made on validation before the test set is touched. Most of my
+      projects are written up with the results that didn't go my way, because those are usually where the
+      useful lesson is.
+    </p>
+    <p>
+      Right now I'm a researcher and data analyst at Data Driven WV, working on two state grant programs. I'm
+      looking for ML engineer and data scientist roles, especially on recommendation, search and ranking, or
+      forecasting teams.
+    </p>
+    <p>
+      Outside work: bowling, pool, lifting, cooking, and reading about whatever has caught my interest (lately,
+      wine).
+    </p>
+  </div>
+
+  <h2 class="section-label">Contact</h2>
+  <ul class="plain">
+    <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+    <li><a href={profile.github}>github.com/aksh-ay06</a></li>
+    <li><a href={profile.linkedin}>linkedin.com/in/aksh-ay06</a></li>
+    <li class="muted">{profile.location}</li>
+  </ul>
+</Base>

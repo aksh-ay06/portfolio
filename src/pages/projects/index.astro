@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import WorkList from "../../components/WorkList.astro";
+import { otherWork } from "../../data/profile";
+import { projects } from "../../lib";
+
+const all = await projects();
+---
+
+<Base title="Projects" description="Machine learning projects by Akshay Patel, with write-ups covering the problem, the decisions and the results.">
+  <h1>Projects</h1>
+  <p class="muted">Each write-up covers the problem, the decisions that mattered, and the results, including the ones that didn't go my way.</p>
+  <WorkList items={all} />
+
+  <h2 class="section-label">Smaller things</h2>
+  <ul class="plain">
+    {otherWork.map((w) => (
+      <li><a href={w.href}>{w.title}</a>. <span class="muted">{w.note}</span></li>
+    ))}
+  </ul>
+</Base>

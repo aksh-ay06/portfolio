@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import WorkList from "../components/WorkList.astro";
+import { experience, profile } from "../data/profile";
+import { projects, posts, fmtDate } from "../lib";
+
+const featured = (await projects()).filter((p) => p.data.featured);
+const recent = (await posts()).slice(0, 3);
+---
+
+<Base>
+  <h1>{profile.name}</h1>
+  <p class="lede">
+    I build machine learning systems and spend most of the effort on evaluation: recommenders, retrieval,
+    demand forecasting, and the monitoring around models once they ship.
+  </p>
+  <p class="muted">
+    Researcher and data analyst at Data Driven WV. M.S. in Industrial Engineering, West Virginia University.
+    Based in Boston, open to ML engineer and data scientist roles.
+  </p>
+
+  <h2 class="section-label">Selected work</h2>
+  <WorkList items={featured} />
+  <p class="meta" style="margin-top: 1rem"><a href="/projects">All projects →</a></p>
+
+  {recent.length > 0 && (
+    <>
+      <h2 class="section-label">Writing</h2>
+      <ul class="plain">
+        {recent.map((p) => (
+          <li>
+            <a href={`/writing/${p.id}`}>{p.data.title}</a> <span class="meta">{fmtDate(p.data.date)}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2 class="section-label">Experience</h2>
+  {experience.map((r) => (
+    <div class="role">
+      <h3>{r.title}</h3>
+      <p class="meta">{r.org} · {r.dates}</p>
+      <p>{r.summary}</p>
+    </div>
+  ))}
+  <p class="meta"><a href="/resume">Full résumé →</a></p>
+</Base>

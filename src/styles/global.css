@@ -1,0 +1,343 @@
+/* One column, one serif, one accent. No web fonts, no JavaScript. */
+
+:root {
+  --bg: #fbfaf7;
+  --fg: #1c1b19;
+  --muted: #6a675f;
+  --rule: #e3e0d8;
+  --code-bg: #f2f0ea;
+  --link: #1d4ea8;
+  --measure: 40rem;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614;
+    --fg: #e8e6e1;
+    --muted: #9b978d;
+    --rule: #2e2d2a;
+    --code-bg: #1f1e1b;
+    --link: #8fb3ff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: calc(var(--measure) + 3rem);
+  padding: 0 1.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1.0625rem/1.6 var(--serif);
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* Header and footer */
+header.site,
+footer.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+header.site {
+  padding: 2.5rem 0 3.5rem;
+}
+header.site .home {
+  margin-right: auto;
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 600;
+}
+header.site nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+header.site nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+header.site nav a:hover,
+header.site nav a[aria-current="page"] {
+  color: var(--fg);
+}
+footer.site {
+  margin-top: 5rem;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--rule);
+}
+footer.site a {
+  color: var(--muted);
+}
+
+/* Type */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.75rem 0 0.75rem;
+}
+h3 {
+  font-size: 1.0625rem;
+  margin: 2rem 0 0.5rem;
+}
+p,
+ul,
+ol,
+table,
+pre,
+figure {
+  margin: 0 0 1.1rem;
+}
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+li + li {
+  margin-top: 0.3rem;
+}
+strong {
+  font-weight: 600;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5rem 0;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+
+.lede {
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+.muted {
+  color: var(--muted);
+}
+.meta,
+ol.work .result {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.meta {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.meta a {
+  color: inherit;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 3.5rem 0 1.25rem;
+}
+
+/* Work list: used on home and /projects */
+ol.work,
+ul.plain {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ol.work > li {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+}
+ol.work > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+ol.work h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.0625rem;
+}
+ol.work h3 a {
+  color: var(--fg);
+  text-decoration: none;
+}
+ol.work h3 a:hover {
+  text-decoration: underline;
+}
+ol.work p {
+  margin: 0 0 0.35rem;
+}
+ol.work .result {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin: 0 0 0.35rem;
+}
+ul.plain > li + li {
+  margin-top: 0.6rem;
+}
+
+/* Experience */
+.role {
+  margin: 0 0 1.75rem;
+}
+.role h3 {
+  margin: 0;
+}
+.role .meta {
+  margin: 0.1rem 0 0.4rem;
+}
+.role ul {
+  margin-top: 0.5rem;
+}
+dl.skills {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+dl.skills dt {
+  font-weight: 600;
+}
+dl.skills dd {
+  margin: 0;
+}
+
+/* Long-form content */
+.prose table {
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--muted);
+  white-space: nowrap;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  background: var(--code-bg) !important;
+  border-radius: 4px;
+}
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+  }
+  img {
+    filter: brightness(0.92);
+  }
+}
+
+@media (max-width: 34rem) {
+  body {
+    padding: 0 1.25rem;
+    font-size: 1rem;
+  }
+  header.site {
+    padding: 1.75rem 0 2.5rem;
+  }
+  header.site .home {
+    width: 100%;
+    margin-bottom: 0.35rem;
+  }
+  ol.work > li {
+    grid-template-columns: 1fr;
+  }
+    dl.skills {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  dl.skills dd {
+    margin-bottom: 0.6rem;
+  }
+}
+
+@media print {
+  header.site nav,
+  footer.site {
+    display: none;
+  }
+  body {
+    max-width: none;
+    background: #fff;
+    color: #000;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
