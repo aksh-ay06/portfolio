@@ -1,8 +1,8 @@
 ---
 title: "Two-stage recommender"
-summary: "Two-tower and EASE retrieval with a LightGBM LambdaRank reranker, evaluated against tuned baselines on MovieLens-1M and H&M, and served as a FastAPI + Feast service."
+summary: "Two-tower and EASE retrieval with a LightGBM LambdaRank reranker, evaluated against tuned baselines on MovieLens-1M and H&M, with the MovieLens model served as a FastAPI + Feast service."
 lede: "A retrieve-then-rank recommender built from scratch and evaluated the way I'd want a paper to be evaluated: tuned baselines, three protocols, multiple seeds, paired bootstrap CIs, and every modelling decision made on validation before the test set was touched. Built on MovieLens-1M, then repeated on the H&M Kaggle data (31.8M purchases, 105k articles) to see what survives a real catalog."
-result: "+21.8% MAP@12 over the strongest baseline on H&M (31.8M purchases); the served path reproduces offline NDCG exactly at 9 ms p50"
+result: "+21.8% MAP@12 over the strongest baseline on H&M (31.8M purchases, offline); the served MovieLens model reproduces its offline NDCG exactly at 9 ms p50"
 date: 2026-11-07
 order: 1
 featured: true
@@ -125,7 +125,7 @@ What H&M taught me that MovieLens didn't:
 
 ## Serving
 
-An offline NDCG number says nothing about whether the system works as a service, so I built the service: a FastAPI endpoint that takes a user ID and returns a ranked list, backed by a Feast feature store and shipped as a Docker image.
+An offline NDCG number says nothing about whether the system works as a service, so I built one for the MovieLens-1M model (H&M stays offline; see Limitations): a FastAPI endpoint that takes a user ID and returns a ranked list, backed by a Feast feature store and shipped as a Docker image.
 
 ```text
 request -> Feast online read (user features) -> user tower
@@ -151,7 +151,19 @@ request -> Feast online read (user features) -> user tower
 
 Two workers saturate at about four requests in flight. Past that, throughput stays flat and latency only grows with the queue, so the Cloud Run configuration caps each instance at four concurrent requests and scales out instead. (The dip at 16 is the laptop doing two jobs at once; treat these numbers as a floor.)
 
-CI runs lint and 22 tests, then builds the image with a small synthetic model and checks that the running container answers both a normal request and an unknown user (which falls back to popular items). Terraform for Cloud Run, which scales to zero when idle, is written and validated, but I haven't deployed it.
+**Then I broke it on purpose.** I injected faults into the feature store and the first version failed badly. When the store was emptied it kept returning HTTP 200 with popular items for everyone, so it looked healthy. When the store threw an error, every request failed with a 500 while the health check still said ok. And a slow store made every request slow, with no limit. That is the opposite of what you want: degrade gracefully when a dependency fails, and make bad data loud. Now:
+
+- Feature reads run on a small separate thread pool with a 100 ms deadline. A hung store costs each request at most 100 ms and can tie up at most 8 threads.
+- Every request returns a list and says where it came from: `two-stage`, `popular` for a real cold start, or `fallback` with a reason. The reasons are store error, timeout, missing row, row failing validation, row from another build, or ranker error.
+- Fallbacks are counted by reason in Prometheus, so degradation shows up on a dashboard.
+- `/healthz` is liveness only. `/readyz` reads a real row through the same deadline and validation, and it is what the Cloud Run startup probe waits on.
+- Problems that make the instance useless stop it at startup instead: an empty store, item features from a different build, or a ranker expecting features the transform doesn't produce. A full request runs before any traffic arrives.
+
+Every one of these faults is now a test.
+
+**The model and the features can't come from different builds.** Every artifact build gets an ID, written next to the model and into every feature row. That matters in the Redis setup, where the model ships in the image but a separate job loads the features. The service refuses rows from any other build. The build itself is atomic: it writes to a temporary directory and swaps it in only when complete.
+
+CI runs lint and 34 tests, then builds the image with a small synthetic model and checks the running container is ready and answers both a normal request and an unknown user. Terraform for Cloud Run, which scales to zero when idle, is written and validated, but I haven't deployed it.
 
 ### Where the time goes
 
@@ -178,6 +190,8 @@ Offline NDCG on "rated it later" is not the same as "clicked it when shown", so 
 - Only the MovieLens leave-last-5 protocol has three seeds. The global split, ratings ≥ 4, and H&M each have one, so those CIs reflect variation across users, not across training runs.
 - Ranker selection on the global split rests on 104 holdout users. It's noisy, and I say so in the repo.
 - There is no impression or position data in either dataset, so the ranker learns from "interacted with" rather than "chose this over what else was shown". That's the main reason the online test is needed.
+- Only the MovieLens-1M model is served. EASE's item-item matrix is dense, so at H&M's 105k articles it would be about 44 GB per worker; serving H&M needs a sparsified EASE or offline EASE candidates, plus the ANN index.
+- Served features are as fresh as the last batch build, so something a user bought an hour ago can still be recommended. Fresh features need an event stream feeding the online store. Nothing logs what was shown yet, either, so there is no feedback loop for the next model.
 - The 100k and 1M catalogs in the ANN benchmark are synthetic (real item vectors plus noise), so real-world HNSW recall will differ.
 
 ## What I'd do next
