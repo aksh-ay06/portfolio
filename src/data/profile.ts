@@ -5,7 +5,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/aksh-ay06",
   location: "Boston, MA",
   description:
-    "Akshay Patel builds and evaluates machine learning systems: recommenders, retrieval, forecasting, and monitoring for models in production.",
+    "Akshay Patel builds and evaluates machine learning systems: recommenders, retrieval, and monitoring for models in production.",
 };
 
 export type Role = {
@@ -68,7 +68,6 @@ export const skills: [string, string][] = [
 /** Smaller projects with no write-up; listed with a link to the code. */
 export const otherWork = [
   { title: "Supply-chain agents", note: "Multi-agent LangGraph system with supervisor routing and input/output guardrails.", href: "https://github.com/aksh-ay06/supply-chain-agents" },
-  { title: "Fantasy sports product analytics", note: "DuckDB metrics layer, A/B test analysis and a Streamlit dashboard.", href: "https://github.com/aksh-ay06/analytics" },
   { title: "County food insecurity and health", note: "Nested cross-validation, PCA and clustering, bootstrap stability analysis.", href: "https://github.com/aksh-ay06/Machine-Learning-Fall-2025" },
   { title: "Mobile robot path planner", note: "A*, RRT*, PRM and space-time A* for multi-robot coordination.", href: "https://github.com/aksh-ay06/Autonomous-Mobile-Robot-Path-Planner" },
 ];
