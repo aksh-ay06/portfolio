@@ -5,7 +5,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/aksh-ay06",
   location: "Boston, MA",
   description:
-    "Akshay Patel builds and evaluates machine learning systems: recommenders, retrieval, and monitoring for models in production.",
+    "Akshay Patel builds machine learning systems, mostly recommenders and retrieval, and spends a lot of time on evaluation.",
 };
 
 export type Role = {
@@ -22,10 +22,10 @@ export const experience: Role[] = [
     org: "Data Driven WV, West Virginia University",
     dates: "Jul 2026 – present",
     summary:
-      "Data science for two state grant programs: opioid-settlement funding and broadband expansion.",
+      "Data science for two state grant programs, one for opioid-settlement funding and one for broadband expansion.",
     points: [
-      "Apply clustering and classification to identify funding priorities and target populations, working with state agencies, community organizations and funders.",
-      "Build Tableau dashboards and ArcGIS tools that show funding allocation, program impact and broadband coverage gaps across West Virginia.",
+      "Use clustering and classification to find funding priorities and target populations, working with state agencies, community organizations and funders.",
+      "Build Tableau dashboards and ArcGIS maps of funding allocation, program impact and broadband coverage gaps in West Virginia.",
     ],
   },
   {
@@ -33,9 +33,9 @@ export const experience: Role[] = [
     org: "Data Driven WV, West Virginia University",
     dates: "Aug 2025 – Dec 2025",
     summary:
-      "Led a team of 4 building an NLP system that maps security evidence to NIST 800-53 controls; manual audit work fell 30%.",
+      "Led a team of 4 building an NLP system that maps security evidence to NIST 800-53 controls. It cut manual audit work by 30%.",
     points: [
-      "Hybrid pipeline: MiniLM-L6-v2 embeddings and cosine similarity, with deterministic validation rules in PostgreSQL to raise mapping precision.",
+      "Matched evidence to controls with MiniLM-L6-v2 embeddings and cosine similarity, plus rule-based checks in PostgreSQL to improve precision.",
       "On-prem FastAPI and Docker backend with a React dashboard showing confidence scores and past gaps.",
     ],
   },
@@ -44,10 +44,10 @@ export const experience: Role[] = [
     org: "IMSE Department, West Virginia University",
     dates: "Jan 2024 – Dec 2025",
     summary:
-      "Led energy audits for 9 industrial facilities: $150K+ in annual savings identified, helping secure $1M+ in USDA REAP grants.",
+      "Led energy audits for 9 industrial facilities, finding $150K+ in annual savings and helping secure $1M+ in USDA REAP grants.",
     points: [
-      "Built consumption baselines and retrofit simulations with multivariate regression and engineering economics (ROI, payback period).",
-      "Identified 120 tons/year of CO₂ reductions and turned the findings into grant-compliant technical reports.",
+      "Built energy-use baselines and retrofit simulations with multivariate regression, and estimated ROI and payback periods.",
+      "Found 120 tons/year of CO₂ reductions and wrote up the results as technical reports for the grant applications.",
     ],
   },
 ];
