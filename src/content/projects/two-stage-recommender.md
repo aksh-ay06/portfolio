@@ -1,13 +1,13 @@
 ---
 title: "Two-stage recommender"
-summary: "Two-tower and EASE retrieval with a LightGBM LambdaRank reranker, evaluated against tuned baselines on MovieLens-1M and H&M."
+summary: "Two-tower and EASE retrieval with a LightGBM LambdaRank reranker, evaluated against tuned baselines on MovieLens-1M and H&M, and served as a FastAPI + Feast service."
 lede: "A retrieve-then-rank recommender built from scratch and evaluated the way I'd want a paper to be evaluated: tuned baselines, three protocols, multiple seeds, paired bootstrap CIs, and every modelling decision made on validation before the test set was touched. Built on MovieLens-1M, then repeated on the H&M Kaggle data (31.8M purchases, 105k articles) to see what survives a real catalog."
-result: "+21.8% MAP@12 over the strongest baseline on H&M (31.8M purchases), 8 ms p50 serving"
+result: "+21.8% MAP@12 over the strongest baseline on H&M (31.8M purchases); the served path reproduces offline NDCG exactly at 9 ms p50"
 date: 2026-11-07
 order: 1
 featured: true
 repo: "https://github.com/aksh-ay06/two-stage-recommender"
-stack: ["PyTorch", "LightGBM", "FAISS", "pytest"]
+stack: ["PyTorch", "LightGBM", "FastAPI", "Feast", "Docker", "FAISS"]
 ---
 
 ## Why I built this
@@ -124,6 +124,36 @@ What H&M taught me that MovieLens didn't:
 - **Retrieval is still the ceiling.** The four-source union contains only 19% of what users buy. No ranker can beat that, so the next gains are in candidate generation.
 
 ## Serving
+
+An offline NDCG number says nothing about whether the system works as a service, so I built the service: a FastAPI endpoint that takes a user ID and returns a ranked list, backed by a Feast feature store and shipped as a Docker image.
+
+```text
+request -> Feast online read (user features) -> user tower
+        -> two-tower top 200 + EASE top 200 (union, seen items removed)
+        -> pair features (the training-time transform) -> LightGBM -> top n
+```
+
+**Training/serving skew was the thing I most wanted to rule out.** Feature values are computed once, by the same `FeatureStore` code the ranker was trained on, and written to Feast. Online, the service rebuilds a one-user view of those features and calls the same `transform`. A unit test checks that every pair feature is bit-identical to the offline path. Replaying all 6,040 test users through the service then reproduces the offline metrics exactly:
+
+| Seed 44, test set | NDCG@10 | Recall@10 | NDCG@20 | Recall@20 |
+|---|---|---|---|---|
+| Offline pipeline | 0.1608 | 0.1838 | 0.2020 | 0.2802 |
+| Served path | 0.1608 | 0.1838 | 0.2020 | 0.2802 |
+
+**The load test found a bug the unit tests didn't.** At one request at a time everything was fine. At four, requests started failing with `sqlite3.InterfaceError`: Feast's SQLite online store keeps one connection per client, and FastAPI runs synchronous endpoints on a thread pool, so threads were sharing a connection. The service now keeps one Feast client per thread, and a concurrency test that fails without the fix guards it. After the fix, with two workers and the load generator on the same 4-core laptop:
+
+| Concurrent requests | Requests/s | p50 | p95 | p99 | Failures |
+|---|---|---|---|---|---|
+| 1 | 95 | 9 ms | 14 ms | 18 ms | 0 |
+| 4 | 161 | 23 ms | 31 ms | 37 ms | 0 |
+| 16 | 102 | 100 ms | 130 ms | 170 ms | 0 |
+| 32 | 146 | 180 ms | 330 ms | 470 ms | 0 |
+
+Two workers saturate at about four requests in flight. Past that, throughput stays flat and latency only grows with the queue, so the Cloud Run configuration caps each instance at four concurrent requests and scales out instead. (The dip at 16 is the laptop doing two jobs at once; treat these numbers as a floor.)
+
+CI runs lint and 22 tests, then builds the image with a small synthetic model and checks that the running container answers both a normal request and an unknown user (which falls back to popular items). Terraform for Cloud Run, which scales to zero when idle, is written and validated, but I haven't deployed it.
+
+### Where the time goes
 
 I measured per-request latency on a single CPU thread (1,000 requests after warm-up, ~310 candidates, 191-tree ranker):
 
