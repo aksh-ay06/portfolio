@@ -1,0 +1,56 @@
+---
+import { existsSync } from "node:fs";
+import Base from "../layouts/Base.astro";
+import { education, experience, profile, skills } from "../data/profile";
+import { projects } from "../lib";
+
+const hasPdf = existsSync("public/resume.pdf");
+const top = (await projects()).filter((p) => p.data.featured);
+---
+
+<Base title="Résumé" description="Résumé of Akshay Patel: experience, projects, education and skills.">
+  <h1>Résumé</h1>
+  <p class="meta">
+    {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    {hasPdf && <> · <a href="/resume.pdf">Download PDF</a></>}
+  </p>
+
+  <h2 class="section-label">Experience</h2>
+  {experience.map((r) => (
+    <div class="role">
+      <h3>{r.title}</h3>
+      <p class="meta">{r.org} · {r.dates}</p>
+      <ul>
+        <li>{r.summary}</li>
+        {r.points.map((pt) => <li>{pt}</li>)}
+      </ul>
+    </div>
+  ))}
+
+  <h2 class="section-label">Selected projects</h2>
+  {top.map((p) => (
+    <div class="role">
+      <h3><a href={`/projects/${p.id}`}>{p.data.title}</a></h3>
+      <p class="meta">{p.data.stack.join(", ")}</p>
+      <p>{p.data.summary} <span class="muted">{p.data.result}.</span></p>
+    </div>
+  ))}
+
+  <h2 class="section-label">Education</h2>
+  {education.map((e) => (
+    <div class="role">
+      <h3>{e.degree}</h3>
+      <p class="meta">{e.school} · {e.dates}</p>
+    </div>
+  ))}
+
+  <h2 class="section-label">Skills</h2>
+  <dl class="skills">
+    {skills.map(([k, v]) => (
+      <>
+        <dt>{k}</dt>
+        <dd>{v}</dd>
+      </>
+    ))}
+  </dl>
+</Base>

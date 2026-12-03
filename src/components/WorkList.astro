@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  items: CollectionEntry<"projects">[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="work">
+  {items.map((p) => (
+    <li>
+      <div>
+        <h3><a href={`/projects/${p.id}`}>{p.data.title}</a></h3>
+        <p>{p.data.summary}</p>
+        <p class="result">{p.data.result}</p>
+        <p class="meta">
+          <a href={`/projects/${p.id}`}>write-up</a> · <a href={p.data.repo}>code</a> · {p.data.stack.join(", ")}
+        </p>
+      </div>
+    </li>
+  ))}
+</ol>
