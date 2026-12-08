@@ -67,6 +67,5 @@ export const skills: [string, string][] = [
 
 /** Smaller projects with no write-up; listed with a link to the code. */
 export const otherWork = [
-  { title: "County food insecurity and health", note: "Nested cross-validation, PCA and clustering, bootstrap stability analysis.", href: "https://github.com/aksh-ay06/Machine-Learning-Fall-2025" },
   { title: "Mobile robot path planner", note: "A*, RRT*, PRM and space-time A* for multi-robot coordination.", href: "https://github.com/aksh-ay06/Autonomous-Mobile-Robot-Path-Planner" },
 ];
