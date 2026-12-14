@@ -58,9 +58,6 @@ Locust against the gateway and two mock providers that answer in 0.8 s ± 0.4 s,
 
 **Running the real applications through it exposed a bug the tests had not.** The triage agent's SDK keeps multi-turn conversations on the provider's side ("message threads") and sends only the new turn. The gateway had served the first turn from its cache under a new message ID, so the second turn referred to a conversation the provider had never seen. The fix: threaded requests are never cached, later turns are routed to the provider that holds the conversation, and if that provider is unavailable the SDK is told to replay the conversation elsewhere. Fifteen tests cover this, including one in which the real SDK completes a conversation through a provider outage.
 
-## How it was built
-
-I selected this project from a portfolio plan I worked out with Claude, including its targets (over 100 requests/s, p95 under 2 s, a cache hit rate above 40%), and built it with Claude Code, committing and testing after every step. Claude wrote the code and the decision log, which records each design choice and the evidence for it. I reviewed and approved each step that spent money or was published, including the runs against the real API.
 
 ## Limitations
 

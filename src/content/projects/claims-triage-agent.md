@@ -49,9 +49,6 @@ Four labels were corrected after runs, each because it contradicted a rule I had
 
 Opus remains the default. Haiku's errors were all cautious (records requests or routing instead of a payment or denial), which makes it the lowest-cost safe option if extra records requests are acceptable. Sonnet's errors included two wrong denials. With 90 claims, a difference of one or two is within noise.
 
-## How it was built
-
-I built this with Claude Code as a pair programmer. Claude drafted the code, the plan and the decision log. The decisions were mine, including every labelling rule above, the one-run-per-prompt rule for held-out sets, and the choice to enforce "open the related records first" as a deterministic check in the agent loop rather than another prompt instruction.
 
 ## Limitations
 

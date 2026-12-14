@@ -47,9 +47,6 @@ No public set of labelled claim forms exists, so documents come from a seeded ge
 
 Every model response from the live run is recorded, so CI re-scores every strategy without an API key. The full evaluation, all strategies on both sets, cost $2.34.
 
-## How it was built
-
-I built this with Claude Code as a pair programmer. The repository's `DECISIONS.md` records each design choice, including approaches that were tried and not adopted.
 
 ## Limitations
 
