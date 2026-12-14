@@ -57,12 +57,10 @@ Both held-out runs used the cross-encoder reranker, which was the default at the
 
 **Faithfulness.** The verbatim check proves a quote exists, but not that the answer means what the quote says: a visit count of 20 next to a quote saying 12 still passes. A second model (Claude Sonnet 5.5) splits each answer into claims and grades each one against the excerpts, and code computes the verdict. Before trusting it, I hand-labelled 30 answers, 10 of them with a planted error such as a changed number or a dropped "only if". Claude made the edits, and I labelled all 30 without looking at the answer key. The judge caught all 10 (kappa 0.857). It raised two false alarms, both on hedges like "a reviewer will check the claim". On the training run it flagged 4 of 49 answers. Three of those look like the same hedge pattern and one is a minor real overreach. That reading of the 4 flags was Claude's, and I haven't checked it myself yet.
 
-## How it was built
-
-I built this with Claude Code as a pair programmer. Claude wrote most of the code and drafted both held-out sets and the later training questions from the policy text, and I reviewed every label. I set the requirements, the experiment plan, the eval protocol and the calls on what to keep or reject, such as reverting the reranker. The repo's `DECISIONS.md` says for each step who did what. One caveat: Claude drafted the held-out questions after seeing the training failures, which may bias them. So the next held-out set is one I'm writing myself.
 
 ## Limitations and next steps
 
 - National policies only. Local coverage policies (LCDs) and commercial-payer PDFs would make parsing a real stage with its own eval.
+- The held-out questions were drafted after the training failures were known, which may bias them toward problems already fixed.
 - The demo has no authentication or rate limits, and `/ask` costs money per call, so it runs on localhost only.
 - Next: a held-out set I write myself, a fix for the judge's hedge false alarms measured on new labels, and a comparison of cheaper answering models (Sonnet, Haiku) against Opus on the same questions.
