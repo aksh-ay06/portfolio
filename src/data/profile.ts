@@ -20,10 +20,10 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    short: ["Research data analyst", "Data Driven WV", "2026"],
+    short: ["Research data analyst", "Data Driven WV", "Jul to Dec 2026"],
     title: "Researcher / Data Analyst, Grant Fund Implementation",
     org: "Data Driven WV, West Virginia University",
-    dates: "2026",
+    dates: "Jul 2026 – Dec 2026",
     summary:
       "Data science for two state grant programs, one for opioid-settlement funding and one for broadband expansion.",
     points: [
