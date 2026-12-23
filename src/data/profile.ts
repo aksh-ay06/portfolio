@@ -3,12 +3,14 @@ export const profile = {
   email: "akshaypatelnitb6@gmail.com",
   github: "https://github.com/aksh-ay06",
   linkedin: "https://www.linkedin.com/in/aksh-ay06",
-  location: "Boston, MA",
+  location: "Boston, MA. Open to roles anywhere in the U.S.",
   description:
-    "Akshay Patel builds machine learning systems, mostly recommenders and retrieval, and spends a lot of time on evaluation.",
+    "Akshay Patel builds machine learning tools and checks whether they really work.",
 };
 
 export type Role = {
+  /** Title, employer and dates as shown on the home page. */
+  short: [title: string, org: string, dates: string];
   title: string;
   org: string;
   dates: string;
@@ -18,17 +20,19 @@ export type Role = {
 
 export const experience: Role[] = [
   {
+    short: ["Research data analyst", "Data Driven WV", "2026"],
     title: "Researcher / Data Analyst, Grant Fund Implementation",
     org: "Data Driven WV, West Virginia University",
-    dates: "Jul 2026 – present",
+    dates: "2026",
     summary:
       "Data science for two state grant programs, one for opioid-settlement funding and one for broadband expansion.",
     points: [
-      "Use clustering and classification to find funding priorities and target populations, working with state agencies, community organizations and funders.",
-      "Build Tableau dashboards and ArcGIS maps of funding allocation, program impact and broadband coverage gaps in West Virginia.",
+      "Used clustering and classification to find funding priorities and target populations, working with state agencies, community organizations and funders.",
+      "Built Tableau dashboards and ArcGIS maps of funding allocation, program impact and broadband coverage gaps in West Virginia.",
     ],
   },
   {
+    short: ["Cybersecurity analyst", "Data Driven WV", "Aug to Dec 2025"],
     title: "Cybersecurity Analyst (NLP)",
     org: "Data Driven WV, West Virginia University",
     dates: "Aug 2025 – Dec 2025",
@@ -40,6 +44,7 @@ export const experience: Role[] = [
     ],
   },
   {
+    short: ["Graduate research assistant", "West Virginia University", "Jan 2024 to Dec 2025"],
     title: "Graduate Research Assistant",
     org: "IMSE Department, West Virginia University",
     dates: "Jan 2024 – Dec 2025",
@@ -67,5 +72,5 @@ export const skills: [string, string][] = [
 
 /** Smaller projects with no write-up; listed with a link to the code. */
 export const otherWork = [
-  { title: "Mobile robot path planner", note: "A*, RRT*, PRM and space-time A* for multi-robot coordination.", href: "https://github.com/aksh-ay06/Autonomous-Mobile-Robot-Path-Planner" },
+  { title: "Mobile robot path planner", note: "Plans routes for several robots at once", href: "https://github.com/aksh-ay06/Autonomous-Mobile-Robot-Path-Planner" },
 ];

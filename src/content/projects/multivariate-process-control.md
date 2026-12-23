@@ -1,10 +1,14 @@
 ---
-title: "Multivariate process control baseline"
+title: "Process control baseline"
+tagline: "Finds abnormal readings in unlabeled factory data"
+metric: "68 of 552 flagged"
+metricNote: "209 measurements each"
+group: research
 summary: "Phase I statistical process control on an unlabeled manufacturing dataset with 552 observations of 209 variables: PCA, two outlier detectors, and a Hotelling's T² chart built from the in-control data that remained."
 lede: "A course project for IENG 551 (Quality and Reliability Engineering) at West Virginia University. The data was a mix of in-control and out-of-control observations with no labels and no variable names. The job was to separate the two, estimate the in-control mean and covariance, and set a control limit for monitoring new data."
 result: "68 of 552 observations flagged out of control (56 by Elliptic Envelope, 25 by Mahalanobis distance, 13 by both). Baseline mean and covariance estimated from the other 484, with a T² limit of 495.5 for new observations"
 date: 2025-12-01
-order: 8
+order: 9
 featured: false
 repo: "https://github.com/aksh-ay06/Quality-and-Reliability-Engineering-Final-Project"
 stack: ["scikit-learn", "SciPy", "NumPy", "pandas", "Matplotlib"]

@@ -8,14 +8,35 @@ const all = await projects();
 ---
 
 <Base title="Projects" description="Machine learning projects by Akshay Patel.">
-  <h1>Projects</h1>
-  <p class="muted">Write-ups of projects I've worked on, including what didn't work.</p>
-  <WorkList items={all} />
+  <div class="lead">
+    <h1>Projects</h1>
+    <p>What I built, what it was measured against, and what didn’t work.</p>
+  </div>
 
-  <h2 class="section-label">Smaller things</h2>
-  <ul class="plain">
-    {otherWork.map((w) => (
-      <li><a href={w.href}>{w.title}</a>. <span class="muted">{w.note}</span></li>
-    ))}
-  </ul>
+  <section>
+    <h2>Machine learning and AI</h2>
+    <WorkList items={all.filter((p) => p.data.group === "ml")} />
+  </section>
+
+  <section>
+    <h2>Research and coursework</h2>
+    <WorkList items={all.filter((p) => p.data.group === "research")} />
+  </section>
+
+  <section class="jobs">
+    <h2>Also</h2>
+    <ul>
+      {otherWork.map((w) => (
+        <li>
+          <a class="row" href={w.href}>
+            <div>
+              <strong>{w.title}</strong>
+              <span>{w.note}</span>
+            </div>
+            <span class="when">Code on GitHub</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>

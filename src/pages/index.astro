@@ -1,48 +1,47 @@
 ---
 import Base from "../layouts/Base.astro";
 import WorkList from "../components/WorkList.astro";
-import { experience, profile } from "../data/profile";
-import { projects, posts, fmtDate } from "../lib";
+import { experience } from "../data/profile";
+import { projects } from "../lib";
 
-const featured = (await projects()).filter((p) => p.data.featured);
-const recent = (await posts()).slice(0, 3);
+const selected = (await projects()).filter((p) => p.data.home);
 ---
 
 <Base>
-  <h1>{profile.name}</h1>
-  <p class="lede">
-    I build machine learning systems, mostly recommenders and retrieval, and I spend a lot of my time on
-    evaluation.
-  </p>
-  <p class="muted">
-    I'm a researcher and data analyst at Data Driven WV, with an M.S. in Industrial Engineering from West
-    Virginia University. I live in Boston and I'm looking for ML engineer and data scientist roles.
-  </p>
+  <div class="intro">
+    <h1>I build machine learning tools and check whether they really work</h1>
+    <p>
+      Most recently a research data analyst at Data Driven WV. Based in Boston, and open to machine learning, AI
+      and data science roles anywhere in the U.S.
+    </p>
+  </div>
 
-  <h2 class="section-label">Selected work</h2>
-  <WorkList items={featured} />
-  <p class="meta" style="margin-top: 1rem"><a href="/projects">All projects →</a></p>
+  <section>
+    <h2>Selected work</h2>
+    <WorkList items={selected} />
+    <a class="text more" href="/projects">All projects</a>
+  </section>
 
-  {recent.length > 0 && (
-    <>
-      <h2 class="section-label">Writing</h2>
-      <ul class="plain">
-        {recent.map((p) => (
-          <li>
-            <a href={`/writing/${p.id}`}>{p.data.title}</a> <span class="meta">{fmtDate(p.data.date)}</span>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
+  <section class="jobs">
+    <h2>Experience</h2>
+    <ul>
+      {experience.map(({ short: [title, org, dates] }) => (
+        <li class="row">
+          <div>
+            <strong>{title}</strong>
+            <span>{org}</span>
+          </div>
+          <span class="when">{dates}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-  <h2 class="section-label">Experience</h2>
-  {experience.map((r) => (
-    <div class="role">
-      <h3>{r.title}</h3>
-      <p class="meta">{r.org} · {r.dates}</p>
-      <p>{r.summary}</p>
-    </div>
-  ))}
-  <p class="meta"><a href="/resume">Full résumé →</a></p>
+  <section class="about">
+    <p>
+      I grew up in a village in India and went to school in a small town. Before I ask whether something can be
+      built, I ask whether it’s worth building with what’s actually available.
+    </p>
+    <a class="text" href="/about">Read the whole story</a>
+  </section>
 </Base>

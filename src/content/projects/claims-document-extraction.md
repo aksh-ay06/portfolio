@@ -1,10 +1,15 @@
 ---
 title: "Claims document extraction"
+tagline: "Turns scanned claim forms into checked data"
+metric: "98.4% of fields right"
+metricNote: "synthetic forms, 24% cheaper"
+group: ml
+home: true
 summary: "Turns OCR'd claim forms and supply invoices into schema-validated JSON through a rules → Haiku → Opus cascade. Fields are accepted only on checks the code can verify, and anything left unresolved goes to a reviewer."
 lede: "Payers still receive many claim forms and invoices as scans. This pipeline reads the OCR text into typed JSON, sends only the fields it cannot verify to a stronger model, and routes what no tier can settle to a human reviewer, whose corrections become evaluation data."
 result: "98.4% field accuracy on held-out documents, matching Opus alone at 24% lower cost; 68% of documents processed with no human review"
 date: 2026-12-13
-order: 0.6
+order: 4
 featured: true
 repo: "https://github.com/aksh-ay06/claims-document-extraction"
 stack: ["Claude API", "Structured outputs", "Pydantic", "FastAPI", "pytest"]

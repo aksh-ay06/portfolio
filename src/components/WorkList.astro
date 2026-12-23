@@ -7,17 +7,18 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ol class="work">
-  {items.map((p) => (
+<ul>
+  {items.map(({ id, data }) => (
     <li>
-      <div>
-        <h3><a href={`/projects/${p.id}`}>{p.data.title}</a></h3>
-        <p>{p.data.summary}</p>
-        <p class="result">{p.data.result}</p>
-        <p class="meta">
-          <a href={`/projects/${p.id}`}>write-up</a> · <a href={p.data.repo}>code</a> · {p.data.stack.join(", ")}
-        </p>
-      </div>
+      <a class="row" href={`/projects/${id}`}>
+        <div>
+          <strong>{data.title}</strong>
+          <span>{data.tagline}</span>
+        </div>
+        <div class="res">
+          {data.metric} <small>{data.metricNote}</small>
+        </div>
+      </a>
     </li>
   ))}
-</ol>
+</ul>

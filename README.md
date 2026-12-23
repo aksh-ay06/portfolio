@@ -12,8 +12,8 @@ npm run build    # static output in dist/
 
 | Path | What |
 |---|---|
-| `src/content/projects/*.md` | Project write-ups. Frontmatter sets the title, summary, headline result, stack, repo link, order, and `featured` (shown on the home page). |
+| `src/content/projects/*.md` | Project write-ups. Frontmatter sets the title, the one-line `tagline` and `metric` used in project lists, summary, stack, repo link, order, `group`, `home` (shown on the home page) and `featured` (shown on the résumé page). |
 | `src/content/writing/*.md` | Posts. `draft: true` hides a post; the Writing link appears once at least one post is published. |
-| `src/data/profile.ts` | Contact details, experience, education, skills, and the "Smaller things" list. |
-| `public/resume.pdf` | Optional. When present, the Résumé page and footer link to it. |
+| `src/data/profile.ts` | Contact details, experience, education, skills, and the "Also" list on the Projects page. |
+| `public/resume.pdf` | Optional. When present, the Résumé page links to it. |
 | `public/images/` | Figures used in write-ups. |

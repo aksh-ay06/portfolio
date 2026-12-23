@@ -6,13 +6,23 @@ const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
   schema: z.object({
     title: z.string(),
+    /** One line for project lists. */
+    tagline: z.string(),
+    /** Headline number for project lists, and what it means. */
+    metric: z.string(),
+    metricNote: z.string(),
+    group: z.enum(["ml", "research"]),
+    /** Shown on the home page. */
+    home: z.boolean().default(false),
     summary: z.string(),
     lede: z.string(),
     result: z.string(),
     date: z.coerce.date(),
     order: z.number(),
     featured: z.boolean().default(false),
-    repo: z.string().url(),
+    repo: z.string().url().optional(),
+    role: z.string().optional(),
+    period: z.string().optional(),
     stack: z.array(z.string()),
     draft: z.boolean().default(false),
   }),

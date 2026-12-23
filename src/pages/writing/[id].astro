@@ -12,9 +12,11 @@ const { Content } = await render(p);
 
 <Base title={p.data.title} description={p.data.description}>
   <article>
-    <h1>{p.data.title}</h1>
-    <p class="meta">{fmtDate(p.data.date)}</p>
-    <div class="prose"><Content /></div>
+    <div class="lead">
+      <h1>{p.data.title}</h1>
+      <p>{fmtDate(p.data.date)}</p>
+    </div>
+    <div class="sections"><Content /></div>
   </article>
-  <p class="meta"><a href="/writing">← All writing</a></p>
+  <section><a class="text" href="/writing">All writing</a></section>
 </Base>

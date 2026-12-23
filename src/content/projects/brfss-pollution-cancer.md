@@ -1,10 +1,14 @@
 ---
-title: "Pollution and cancer prevalence"
+title: "Pollution and cancer"
+tagline: "Tests whether industrial pollution helps predict cancer"
+metric: "It didn’t help"
+metricNote: "433,323 survey responses"
+group: research
 summary: "Survey-weighted regression and XGBoost on 433K BRFSS respondents, testing whether state-level industrial pollution is associated with self-reported cancer and whether it helps predict it."
 lede: "I joined BRFSS 2023 (433,323 adults) to EPA facility data (69,416 facilities summed by state) and asked two questions: is pollution associated with self-reported cancer after adjustment, and does it improve prediction? The regression said yes and the classifier said no. Most of this write-up explains why the regression's yes is weaker than it looks."
 result: "No predictive gain (test ROC-AUC 0.799 with and without pollution). The significant odds ratios mostly reflect differences between states"
 date: 2026-02-08
-order: 6
+order: 7
 featured: true
 repo: "https://github.com/aksh-ay06/BRFSS"
 stack: ["samplics", "XGBoost", "SHAP", "scikit-learn", "pandas"]

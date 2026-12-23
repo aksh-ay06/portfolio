@@ -1,10 +1,14 @@
 ---
-title: "County food environment and health"
+title: "County food and health"
+tagline: "Predicts county diabetes rates from local food data"
+metric: "R² of 0.62"
+metricNote: "about 2,500 counties"
+group: research
 summary: "Nested cross-validation, PCA and clustering, and bootstrap stability checks on 300+ USDA Food Environment Atlas indicators for about 2,500 U.S. counties."
 lede: "A team project for IE 593 (Machine Learning) at West Virginia University. We used about 300 county-level food environment indicators to predict food insecurity, diabetes prevalence and obesity hotspots, then grouped counties by profile. The scores came out very high in two of the three tasks, and most of this write-up is about why."
 result: "Diabetes R² 0.62 (nested-CV RMSE 1.02 pts). Food insecurity R² 0.99 and obesity ROC-AUC 1.00, both explained by what the features already contain"
 date: 2025-12-11
-order: 7
+order: 8
 featured: false
 repo: "https://github.com/aksh-ay06/Machine-Learning-Fall-2025"
 stack: ["scikit-learn", "pandas", "Gradient Boosting", "PCA", "K-Means"]

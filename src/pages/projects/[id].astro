@@ -1,25 +1,36 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import WorkList from "../../components/WorkList.astro";
 import { projects } from "../../lib";
 
 export async function getStaticPaths() {
-  return (await projects()).map((p) => ({ params: { id: p.id }, props: { p } }));
+  const all = await projects();
+  return all.map((p, i) => ({ params: { id: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
 }
-const { p } = Astro.props;
+const { p, next } = Astro.props;
 const { Content } = await render(p);
+const { title, summary, lede, role, period, repo, stack } = p.data;
 ---
 
-<Base title={p.data.title} description={p.data.summary}>
+<Base title={title} description={summary}>
   <article>
-    <h1>{p.data.title}</h1>
-    <p class="lede">{p.data.lede}</p>
-    <p class="meta">
-      <a href={p.data.repo}>{p.data.repo.replace("https://", "")}</a><br />
-      {p.data.stack.join(", ")}
-    </p>
-    <hr />
-    <div class="prose"><Content /></div>
+    <div class="lead">
+      <h1>{title}</h1>
+      <p>{lede}</p>
+    </div>
+    <dl class="facts">
+      {role && <div><dt>Role</dt><dd>{role}</dd></div>}
+      {period && <div><dt>Where and when</dt><dd>{period}</dd></div>}
+      <div><dt>Built with</dt><dd>{stack.join(", ")}</dd></div>
+      {repo && (
+        <div><dt>Code</dt><dd><a class="text" href={repo}>{repo.replace("https://", "")}</a></dd></div>
+      )}
+    </dl>
+    <div class="sections"><Content /></div>
   </article>
-  <p class="meta"><a href="/projects">← All projects</a></p>
+  <section>
+    <h2>Next project</h2>
+    <WorkList items={[next]} />
+  </section>
 </Base>

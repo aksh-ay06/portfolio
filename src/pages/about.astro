@@ -1,25 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
-import { profile } from "../data/profile";
+import { education } from "../data/profile";
 ---
 
 <Base title="About" description="About Akshay Patel, with contact details.">
-  <h1>About</h1>
-  <div class="prose">
+  <div class="lead"><h1>About</h1></div>
+  <div class="sections">
+    <h2>My story</h2>
     <p>
       When my JEE rank came out, I had two options: information technology at a regional college, or chemical
-      engineering at NIT Bhopal. I'd wanted to work with computers for as long as I could remember. I picked
+      engineering at NIT Bhopal. I’d wanted to work with computers for as long as I could remember. I picked
       NIT anyway.
     </p>
     <p>
       I grew up in a village in India and went to school in a small town. A private college was never on the
       table, so the real question was which option would take me further. The institute won over the subject.
       It was the first time I chose based on the constraints I had rather than the ones I wished I had. It
-      wouldn't be the last.
+      wouldn’t be the last.
     </p>
     <p>
       Chemical engineering turned out to be my way back to computers. It introduced me to data-driven methods,
-      and I followed them toward data science. I couldn't pay for a master's in the US, so I made the same kind
+      and I followed them toward data science. I couldn’t pay for a master’s in the US, so I made the same kind
       of trade again: a fully funded place in industrial engineering at West Virginia University, where the
       coursework sits close to data science.
     </p>
@@ -27,24 +28,26 @@ import { profile } from "../data/profile";
       For two years at WVU I worked as a graduate research assistant with small and mid-sized manufacturers
       across the state, finding ways to cut their energy use. Alongside that, I volunteered at Data Driven WV
       as a cybersecurity analyst, where we built AI tools to help security auditors work through audits
-      faster. Today I'm a research data analyst there, working on two state grant programs.
+      faster. Most recently I was a research data analyst there, working on two state grant programs.
     </p>
     <p>
-      The settings changed, but the problem didn't. A small manufacturer, a state audit team, a grant program:
+      The settings changed, but the problem didn’t. A small manufacturer, a state audit team, a grant program:
       each had limited money, limited data and little room for mistakes. So before I ask whether something can
-      be built, I ask whether it's worth building with what's actually available.
+      be built, I ask whether it’s worth building with what’s actually available.
     </p>
     <p>
-      That's the judgment I want to bring to a machine learning or data science team. You can see it in
+      That’s the judgment I want to bring to a machine learning or data science team. You can see it in
       <a href="/projects">my projects</a>, or reach me below.
     </p>
-  </div>
 
-  <h2 class="section-label">Contact</h2>
-  <ul class="plain">
-    <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-    <li><a href={profile.github}>github.com/aksh-ay06</a></li>
-    <li><a href={profile.linkedin}>linkedin.com/in/aksh-ay06</a></li>
-    <li class="muted">{profile.location}</li>
-  </ul>
+    <h2>Outside work</h2>
+    <p>I work out, explore new places, read nonfiction and pick up new hobbies.</p>
+
+    <h2>Education</h2>
+    <ul class="plain">
+      {education.map((e) => (
+        <li><strong>{e.degree}</strong>{e.school}, {e.dates.replace("–", "to")}</li>
+      ))}
+    </ul>
+  </div>
 </Base>

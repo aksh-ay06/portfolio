@@ -6,17 +6,23 @@ const all = await posts();
 ---
 
 <Base title="Writing">
-  <h1>Writing</h1>
-  {all.length === 0 ? (
-    <p class="muted">Nothing published yet.</p>
-  ) : (
-    <ul class="plain">
+  <div class="lead">
+    <h1>Writing</h1>
+    {all.length === 0 && <p>Nothing published yet.</p>}
+  </div>
+  <section class="jobs">
+    <ul>
       {all.map((p) => (
         <li>
-          <a href={`/writing/${p.id}`}>{p.data.title}</a> <span class="meta">{fmtDate(p.data.date)}</span>
-          <br /><span class="muted">{p.data.description}</span>
+          <a class="row" href={`/writing/${p.id}`}>
+            <div>
+              <strong>{p.data.title}</strong>
+              <span>{p.data.description}</span>
+            </div>
+            <span class="when">{fmtDate(p.data.date)}</span>
+          </a>
         </li>
       ))}
     </ul>
-  )}
+  </section>
 </Base>
