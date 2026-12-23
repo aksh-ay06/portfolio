@@ -28,7 +28,7 @@ export const experience: Role[] = [
       "Data science for two state grant programs, one for opioid-settlement funding and one for broadband expansion.",
     points: [
       "Used clustering and classification to find funding priorities and target populations, working with state agencies, community organizations and funders.",
-      "Built Tableau dashboards and ArcGIS maps of funding allocation, program impact and broadband coverage gaps in West Virginia.",
+      "Built Power BI dashboards and ArcGIS maps of funding allocation, program impact and broadband coverage gaps in West Virginia.",
     ],
   },
   {
