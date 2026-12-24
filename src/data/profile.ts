@@ -3,6 +3,7 @@ export const profile = {
   email: "akshaypatelnitb6@gmail.com",
   github: "https://github.com/aksh-ay06",
   linkedin: "https://www.linkedin.com/in/aksh-ay06",
+  calendly: "https://calendly.com/akshaypatelnitb6/30min",
   location: "Boston, MA. Open to roles anywhere in the U.S.",
   description:
     "Akshay Patel builds machine learning tools and checks whether they really work.",

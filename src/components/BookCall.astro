@@ -1,0 +1,29 @@
+---
+import { profile } from "../data/profile";
+---
+
+<a class="book" href={profile.calendly}>Book a call</a>
+
+<script>
+  // Calendly's code loads only on click. If it can't load, the link opens the booking page instead.
+  const widget = "https://assets.calendly.com/assets/external/widget";
+  const link = document.querySelector<HTMLAnchorElement>(".book")!;
+  let loading: Promise<unknown> | undefined;
+
+  function load() {
+    loading ??= new Promise((resolve, reject) => {
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${widget}.css` });
+      const js = Object.assign(document.createElement("script"), { src: `${widget}.js`, onload: resolve, onerror: reject });
+      document.head.append(css, js);
+    });
+    return loading;
+  }
+
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    load()
+      .then(() => (window as any).Calendly.initPopupWidget({ url: link.href }))
+      .catch(() => location.assign(link.href));
+  });
+</script>

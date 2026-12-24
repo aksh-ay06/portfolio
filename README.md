@@ -1,6 +1,6 @@
 # akshayxcode.com
 
-Personal site of Akshay Patel. Built with [Astro](https://astro.build), no client-side JavaScript, deployed on Vercel.
+Personal site of Akshay Patel. Built with [Astro](https://astro.build), deployed on Vercel. The only client-side JavaScript opens the Calendly booking pop-up.
 
 ```sh
 npm ci
