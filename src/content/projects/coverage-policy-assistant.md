@@ -9,7 +9,7 @@ summary: "Cited answers to Medicare coverage questions from CMS's 345 National C
 lede: "A reviewer aid for claims and prior-authorization staff. You ask a coverage question in plain words and get an answer, the conditions that apply, and quotes from the policy that code checks word for word. When national policy doesn't answer the question, it says so instead of guessing."
 result: "49/51 answerable training questions answered and 9/9 unanswerable ones refused, every quote verbatim. Two frozen held-out sets, each run once"
 date: 2026-12-06
-order: 5
+order: 4
 featured: true
 repo: "https://github.com/aksh-ay06/coverage-policy-assistant"
 stack: ["Claude API", "BM25", "sentence-transformers", "FastAPI", "Docker", "pytest"]

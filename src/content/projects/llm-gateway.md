@@ -8,7 +8,7 @@ summary: "A shared service between my three claims applications and the model pr
 lede: "My three claims applications each called the Anthropic API directly, each with its own retry logic and its own view of what it had spent. The gateway handles that once for all of them: it fails over when a provider errors or rate-limits, answers repeated questions from a cache, stops an application at its daily budget, and records the cost of every request."
 result: "146 req/s at 1.06 s p95 in a load test; with the primary provider down for 30% of the run, 0% errors with failover against 8.6% without"
 date: 2026-12-13
-order: 6
+order: 5
 featured: true
 repo: "https://github.com/aksh-ay06/llm-gateway"
 stack: ["FastAPI", "OpenTelemetry", "Prometheus", "Grafana", "Docker", "Locust"]

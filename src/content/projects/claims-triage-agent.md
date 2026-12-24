@@ -9,7 +9,7 @@ summary: "An LLM agent for a payer's pended-claims queue. It reviews the claim, 
 lede: "When a claim fails an automated edit, an examiner has to pull the member's history, check the provider and look up coverage before deciding what to do. This agent does that research and proposes a single action (pay, deny, request records, clinical review or SIU referral) with the evidence behind it. It has no ability to change a claim."
 result: "29, 29 and 30 of 30 claims correct on three held-out sets, against 12–17 of 30 for a rules baseline, with no wrong payments or denials"
 date: 2026-12-13
-order: 2
+order: 1
 featured: true
 repo: "https://github.com/aksh-ay06/claims-triage-agent"
 stack: ["Claude API", "Tool Runner", "SQLite", "FastAPI", "Docker", "pytest"]

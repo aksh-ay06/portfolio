@@ -9,7 +9,7 @@ summary: "A proof of concept that matches system logs to the federal security co
 lede: "A proof of concept that reads system logs and shows auditors which federal security controls each one supports. We estimated it would cut manual audit work by 30%."
 result: "Estimated to cut manual audit work by 30%"
 date: 2025-12-31
-order: 1
+order: 6
 role: "Led a team of 4, working with a security contractor"
 period: "Data Driven WV, Aug to Dec 2025"
 stack: ["Python", "MiniLM", "PostgreSQL", "FastAPI", "Docker", "React"]

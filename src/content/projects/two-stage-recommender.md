@@ -9,7 +9,7 @@ summary: "Two-tower and EASE retrieval with a LightGBM reranker, tested on Movie
 lede: "A retrieve-then-rank recommender I built from scratch. I tested it on MovieLens-1M against tuned baselines, with three split protocols and bootstrap confidence intervals, and then repeated it on the H&M Kaggle data (31.8M purchases, 105k articles)."
 result: "+21.8% MAP@12 over the best baseline on H&M (offline). The served MovieLens model matches its offline NDCG exactly, at 9 ms p50"
 date: 2026-11-07
-order: 3
+order: 2
 featured: true
 repo: "https://github.com/aksh-ay06/two-stage-recommender"
 stack: ["PyTorch", "LightGBM", "FastAPI", "Feast", "Docker", "FAISS"]
