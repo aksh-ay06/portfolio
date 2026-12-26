@@ -1,8 +1,8 @@
-/* Black on salmon, hairline rules, one serif for headlines, one sans for everything else. */
+/* Black on pale salmon, hairline rules, one serif for headlines, one sans for everything else. */
 :root{
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace; --well:#fbada4; --panel:#fff7f5;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace; --well:#fee8e5; --panel:#fff7f5;
   color-scheme:light;
-  --paper:#fa8072; --ink:#000; --ink-2:#1f0f0c; --ink-3:#33150f;
+  --paper:#fed9d5; --ink:#000; --ink-2:#1f0f0c; --ink-3:#33150f;
   --rule:rgb(0 0 0/.22); --rule-strong:#000; --accent:#4a0d1c;
   --sans:"Switzer",system-ui,sans-serif; --serif:"Gambetta",Georgia,serif;
   --ease:cubic-bezier(.22,1,.36,1);
