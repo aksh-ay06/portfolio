@@ -48,6 +48,13 @@ li.row:last-child,li:last-child>.row{border-bottom:1px solid var(--rule)}
 .row strong{display:block;font-weight:500;color:var(--ink)}
 .row .when{color:var(--ink-3);font-size:16px;font-variant-numeric:tabular-nums}
 a.row:hover strong{color:var(--accent)}
+/* Demos: a row each, with its links on the right (underneath on phones) */
+.demos .row{align-items:center}
+.demos .row div span{display:block}
+.demos .res{color:var(--ink-3);font-size:16px;line-height:24px}
+.demos .go{display:flex;gap:24px;white-space:nowrap}
+.demos .note{margin:16px 0 0}
+@media(max-width:700px){.demos .row{grid-template-columns:minmax(0,1fr);row-gap:8px}}
 .about p{margin:0 0 16px;text-wrap:pretty}
 footer{background:var(--ink);color:var(--cream)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 32px;padding-block:48px}

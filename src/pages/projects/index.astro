@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Demos from "../../components/Demos.astro";
 import WorkList from "../../components/WorkList.astro";
 import { otherWork } from "../../data/profile";
 import { projects } from "../../lib";
@@ -12,6 +13,8 @@ const all = await projects();
     <h1>Projects</h1>
     <p>What I built, what it was measured against, and what didn’t work.</p>
   </div>
+
+  <Demos />
 
   <section>
     <h2>Machine learning and AI</h2>

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Art from "../components/Art.astro";
+import Demos from "../components/Demos.astro";
 import WorkList from "../components/WorkList.astro";
 import { experience } from "../data/profile";
 import { projects } from "../lib";
@@ -34,6 +35,8 @@ const selected = (await projects()).filter((p) => p.data.home);
     <h2>Selected work</h2>
     <WorkList items={selected} more />
   </section>
+
+  <Demos />
 
   <div class="two">
     <section class="jobs">

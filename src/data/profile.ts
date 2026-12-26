@@ -72,6 +72,31 @@ export const skills: [string, string][] = [
   ["Cloud", "GCP (BigQuery, Cloud Run, GCS), AWS"],
 ];
 
+/** Projects anyone can try in the browser. */
+export const demos = [
+  {
+    title: "Equipment order checker",
+    note: "Reads a faxed medical equipment order and lists what Medicare still needs",
+    result: "Found all 56 gaps in 60 test orders, with 3 false alarms",
+    href: "https://aksh-ay06.github.io/dme-order-checker/",
+    repo: "https://github.com/aksh-ay06/dme-order-checker",
+  },
+  {
+    title: "Approve or escalate",
+    note: "Approves a treatment request or sends it to a clinician, and never denies one",
+    result: "Wrongly approved 2 of 90 bad requests, against 7 for one model alone",
+    href: "https://aksh-ay06.github.io/approve-or-escalate/",
+    repo: "https://github.com/aksh-ay06/approve-or-escalate",
+  },
+  {
+    title: "How small can an A/B test be?",
+    note: "Shrinks a real email experiment to show how often each decision rule is wrong",
+    result: "With 2,000 people per group, catches 91% of real winners but also launches 23% of emails that do nothing",
+    href: "https://bayesian-ab-testing-grhmd7jwctggvwd5eayle9.streamlit.app/",
+    repo: "https://github.com/aksh-ay06/bayesian-ab-testing",
+  },
+];
+
 /** Smaller projects with no write-up; listed with a link to the code. */
 export const otherWork = [
   { title: "Mobile robot path planner", note: "Plans routes for several robots at once", href: "https://github.com/aksh-ay06/Autonomous-Mobile-Robot-Path-Planner" },

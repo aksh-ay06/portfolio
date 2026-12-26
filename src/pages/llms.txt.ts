@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { education, experience, otherWork, profile, skills } from "../data/profile";
+import { demos, education, experience, otherWork, profile, skills } from "../data/profile";
 import { posts, projects } from "../lib";
 
 /** A plain-text guide to the site for AI assistants. Projects, posts and jobs are picked up on their own. */
@@ -40,6 +40,10 @@ export const GET: APIRoute = async ({ site }) => {
         `- About (${url("/about")}): the path from a village in India to machine learning`,
         `- Résumé (${url("/resume")}): experience, education and skills. PDF: ${url("/Akshay_Patel_Resume.pdf")}`,
       ].join("\n"),
+    ],
+    [
+      "Demos to try in the browser",
+      demos.map((d) => `- ${d.title} (${d.href}): ${d.note}. Result: ${d.result}. Code: ${d.repo}`).join("\n"),
     ],
     ["Machine learning and AI projects", list("ml")],
     [
