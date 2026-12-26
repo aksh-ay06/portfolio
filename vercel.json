@@ -5,5 +5,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [{ "source": "/resume.pdf", "destination": "/Akshay_Patel_Resume.pdf", "permanent": false }]
 }

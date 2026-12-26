@@ -38,7 +38,7 @@ export const GET: APIRoute = async ({ site }) => {
         `- Home: ${url("/")}`,
         `- Projects (${url("/projects")}): what was built, what it was measured against, and what didn't work`,
         `- About (${url("/about")}): the path from a village in India to machine learning`,
-        `- Résumé (${url("/resume")}): experience, education and skills. PDF: ${url("/resume.pdf")}`,
+        `- Résumé (${url("/resume")}): experience, education and skills. PDF: ${url("/Akshay_Patel_Resume.pdf")}`,
       ].join("\n"),
     ],
     ["Machine learning and AI projects", list("ml")],
