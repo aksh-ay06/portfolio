@@ -5,8 +5,9 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/aksh-ay06",
   calendly: "https://calendly.com/akshaypatelnitb6/coffee-chats",
   location: "Boston, MA. Open to roles anywhere in the U.S.",
+  siteTitle: "Akshay Patel, machine learning and data science",
   description:
-    "Akshay Patel builds machine learning tools and checks whether they really work.",
+    "Projects in claims processing, recommendations and security auditing, each with its results. Open to machine learning, AI and data science roles anywhere in the U.S.",
 };
 
 export type Role = {
