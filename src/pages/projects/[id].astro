@@ -1,6 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Art from "../../components/Art.astro";
 import WorkList from "../../components/WorkList.astro";
 import { projects } from "../../lib";
 
@@ -15,9 +16,12 @@ const { title, summary, lede, role, period, repo, stack } = p.data;
 
 <Base title={title} description={summary}>
   <article>
-    <div class="lead">
-      <h1>{title}</h1>
-      <p>{lede}</p>
+    <div class="lead pair">
+      <div>
+        <h1>{title}</h1>
+        <p>{lede}</p>
+      </div>
+      <Art name={p.id} />
     </div>
     <dl class="facts">
       {role && <div><dt>Role</dt><dd>{role}</dd></div>}
@@ -29,7 +33,7 @@ const { title, summary, lede, role, period, repo, stack } = p.data;
     </dl>
     <div class="sections"><Content /></div>
   </article>
-  <section>
+  <section class="next">
     <h2>Next project</h2>
     <WorkList items={[next]} />
   </section>

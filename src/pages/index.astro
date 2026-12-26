@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Art from "../components/Art.astro";
 import WorkList from "../components/WorkList.astro";
 import { experience } from "../data/profile";
 import { projects } from "../lib";
@@ -8,40 +9,56 @@ const selected = (await projects()).filter((p) => p.data.home);
 ---
 
 <Base>
+  <div class="journey" tabindex="0" role="region" aria-label="My route so far">
+    <Art
+      name="journey"
+      label="A dawn landscape following my route: Jhansi Fort and the statue of Rani Lakshmibai above village fields in India, the main building of NIT Bhopal beside a lake, a steel arch bridge over a wooded gorge, and the Boston waterfront"
+    />
+    <ol>
+      <li>Jhansi</li>
+      <li>Bhopal</li>
+      <li>West Virginia</li>
+      <li>Boston</li>
+    </ol>
+  </div>
+
   <div class="intro">
     <h1>I build machine learning tools and check whether they really work</h1>
-    <p>
-      Most recently a research data analyst at Data Driven WV. Based in Boston, and open to machine learning, AI
-      and data science roles anywhere in the U.S.
-    </p>
+    <div>
+      <p>I grew up in a village in India and got here one practical choice at a time. Now I’m in Boston.</p>
+      <p>I’m open to machine learning, AI and data science roles anywhere in the U.S.</p>
+    </div>
   </div>
 
   <section>
     <h2>Selected work</h2>
-    <WorkList items={selected} />
-    <a class="text more" href="/projects">All projects</a>
+    <WorkList items={selected} more />
   </section>
 
-  <section class="jobs">
-    <h2>Experience</h2>
-    <ul>
-      {experience.map(({ short: [title, org, dates] }) => (
-        <li class="row">
-          <div>
-            <strong>{title}</strong>
-            <span>{org}</span>
-          </div>
-          <span class="when">{dates}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <div class="two">
+    <section class="jobs">
+      <h2>Experience</h2>
+      <ul>
+        {experience.map(({ short: [title, org, dates] }) => (
+          <li class="row">
+            <div>
+              <strong>{title}</strong>
+              <span>{org}</span>
+            </div>
+            <span class="when">{dates}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <section class="about">
-    <p>
-      I grew up in a village in India and went to school in a small town. Before I ask whether something can be
-      built, I ask whether it’s worth building with what’s actually available.
-    </p>
-    <a class="text" href="/about">Read the whole story</a>
-  </section>
+    <section class="about">
+      <h2>A bit about me</h2>
+      <p>
+        Before I ask whether something can be built, I ask whether it’s worth building with what’s actually
+        available.
+      </p>
+      <p>Outside work I exercise, explore new places, read nonfiction and pick up new hobbies.</p>
+      <a class="text" href="/about">Read the whole story</a>
+    </section>
+  </div>
 </Base>

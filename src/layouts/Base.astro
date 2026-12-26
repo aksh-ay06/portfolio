@@ -34,13 +34,13 @@ const nav = [
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#fed9d5" />
+    <meta name="theme-color" content="#fbfaf7" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://api.fontshare.com" />
     {/* One request per family: Fontshare returns only the first when they are combined. */}
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@400&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400&display=swap" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -69,15 +69,20 @@ const nav = [
       <main>
         <slot />
       </main>
-      <footer id="contact">
-        <a class="text" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <div>
-          <a class="text" href="/resume">Résumé</a>
-          <a class="text" href={profile.github}>GitHub</a>
-          <a class="text" href={profile.linkedin}>LinkedIn</a>
-        </div>
-      </footer>
     </div>
+    <footer id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Say hello</h2>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
+        <nav aria-label="Elsewhere">
+          <a href="/resume">Résumé</a>
+          <a href={profile.github}>GitHub</a>
+          <a href={profile.linkedin}>LinkedIn</a>
+        </nav>
+      </div>
+    </footer>
     <BookCall />
   </body>
 </html>

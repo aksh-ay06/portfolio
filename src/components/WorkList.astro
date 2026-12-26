@@ -1,24 +1,33 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Art from "./Art.astro";
 
 interface Props {
   items: CollectionEntry<"projects">[];
+  /** Ends the grid with a link to every project. */
+  more?: boolean;
 }
-const { items } = Astro.props;
+const { items, more = false } = Astro.props;
 ---
 
-<ul>
+<ul class="cards">
   {items.map(({ id, data }) => (
     <li>
-      <a class="row" href={`/projects/${id}`}>
-        <div>
-          <strong>{data.title}</strong>
-          <span>{data.tagline}</span>
-        </div>
-        <div class="res">
-          {data.metric} <small>{data.metricNote}</small>
-        </div>
+      <a href={`/projects/${id}`}>
+        <Art name={id} />
+        <h3>{data.title}</h3>
+        <p>{data.tagline}</p>
+        <p class="res"><strong>{data.metric}</strong> {data.metricNote}</p>
       </a>
     </li>
   ))}
+  {more && (
+    <li>
+      <a href="/projects">
+        <Art name="all-projects" />
+        <h3>All projects</h3>
+        <p>Research, coursework and smaller tools</p>
+      </a>
+    </li>
+  )}
 </ul>
