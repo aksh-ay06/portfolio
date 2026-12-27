@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 }
 const { p, next } = Astro.props;
 const { Content } = await render(p);
-const { title, summary, lede, role, period, repo, stack } = p.data;
+const { title, summary, lede, metric, metricNote, role, period, repo, stack } = p.data;
 ---
 
 <Base title={title} description={summary}>
@@ -24,6 +24,7 @@ const { title, summary, lede, role, period, repo, stack } = p.data;
       <Art name={p.id} />
     </div>
     <dl class="facts">
+      <div class="result"><dt>Result</dt><dd><strong>{metric}</strong>{metricNote}</dd></div>
       {role && <div><dt>Role</dt><dd>{role}</dd></div>}
       {period && <div><dt>Where and when</dt><dd>{period}</dd></div>}
       <div><dt>Built with</dt><dd>{stack.join(", ")}</dd></div>
