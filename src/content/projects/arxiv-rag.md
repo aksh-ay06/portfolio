@@ -9,6 +9,7 @@ lede: "Hundreds of AI papers come out every week, and their abstracts rarely ans
 result: "Hybrid search with reranking found 69.7% of the labelled papers in the top 3, against 62.4% for keyword search, on 402 questions over 10,000 papers"
 date: 2026-12-28
 order: 2.5
+featured: true
 repo: "https://github.com/aksh-ay06/RAG"
 stack: ["OpenSearch", "PostgreSQL", "Airflow", "FastAPI", "Ollama", "Redis", "Docker"]
 ---

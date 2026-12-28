@@ -7,7 +7,7 @@ group: ml
 home: true
 summary: "Cited answers to Medicare coverage questions from CMS's 345 National Coverage Determinations, with a refusal when the policy is silent. Hybrid retrieval, Claude with structured output, quotes checked in code, and held-out evals."
 lede: "A reviewer aid for claims and prior-authorization staff. You ask a coverage question in plain words and get an answer, the conditions that apply, and quotes from the policy that code checks word for word. When national policy doesn't answer the question, it says so instead of guessing."
-result: "49/51 answerable training questions answered and 9/9 unanswerable ones refused, every quote verbatim. Two frozen held-out sets, each run once"
+result: "On questions it had never seen, answered 55 of 57 that national policy covers and refused 12 of 14 that were labelled unanswerable, with every quote checked word for word"
 date: 2026-12-06
 order: 4
 featured: true

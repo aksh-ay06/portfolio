@@ -65,10 +65,10 @@ export const education = [
 ];
 
 export const skills: [string, string][] = [
-  ["ML and statistics", "PyTorch, scikit-learn, LightGBM, XGBoost, statsmodels, SHAP; learning to rank, time-series forecasting, causal inference, survey statistics, A/B testing"],
+  ["ML and statistics", "PyTorch, scikit-learn, LightGBM, XGBoost, statsmodels, SHAP; learning to rank, causal inference, survey statistics, A/B testing"],
   ["Retrieval and LLMs", "hybrid search (BM25, k-NN, RRF), FAISS, OpenSearch, RAG, LangGraph, Langfuse"],
   ["MLOps and data", "MLflow, Airflow, Prefect, dbt, PySpark, FastAPI, Docker, Terraform, Prometheus"],
-  ["Languages and stores", "Python, SQL, C++, JavaScript; PostgreSQL, BigQuery, DuckDB, Redis"],
+  ["Languages and stores", "Python, SQL, C++, JavaScript; PostgreSQL, BigQuery, Redis"],
   ["Cloud", "GCP (BigQuery, Cloud Run, GCS), AWS"],
 ];
 
