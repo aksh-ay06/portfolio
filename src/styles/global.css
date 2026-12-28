@@ -80,3 +80,5 @@ pre{font:400 .9rem/1.6 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;pad
 .lead.narrow{max-width:44rem;margin-inline:auto;padding-inline:var(--p);padding-bottom:0}.lead.narrow+.prose{padding-top:clamp(2.5rem,7vh,4rem)}
 .prose .plain ul{list-style:disc}
 @media(min-width:1000px){.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tiles>.tile:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:1000px){.tiles.three>.tile:last-child{grid-column:auto}}
