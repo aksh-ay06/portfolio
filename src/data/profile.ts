@@ -39,7 +39,7 @@ export const experience: Role[] = [
     org: "Data Driven WV, West Virginia University",
     dates: "Aug 2025 – Dec 2025",
     summary:
-      "Led a team of 4 building an NLP system that maps security evidence to NIST 800-53 controls. It cut manual audit work by 30%.",
+      "Led a team of 4 building an NLP system that maps security evidence to NIST 800-53 controls. A proof of concept, estimated to cut manual audit work by 30%.",
     points: [
       "Matched evidence to controls with MiniLM-L6-v2 embeddings and cosine similarity, plus rule-based checks in PostgreSQL to improve precision.",
       "On-prem FastAPI and Docker backend with a React dashboard showing confidence scores and past gaps.",

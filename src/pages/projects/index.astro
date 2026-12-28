@@ -1,45 +1,52 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Demos from "../../components/Demos.astro";
-import WorkList from "../../components/WorkList.astro";
-import { otherWork } from "../../data/profile";
+import Tiles from "../../components/Tiles.astro";
+import { demos, otherWork } from "../../data/profile";
 import { projects } from "../../lib";
 
 const all = await projects();
 ---
 
 <Base title="Projects" description="Machine learning projects by Akshay Patel.">
-  <div class="lead">
-    <h1>Projects</h1>
+  <div class="lead w">
+    <h1>Work</h1>
     <p>What I built, what it was measured against, and what didn’t work.</p>
   </div>
 
-  <Demos />
-
-  <section>
+  <section class="group w">
     <h2>Machine learning and AI</h2>
-    <WorkList items={all.filter((p) => p.data.group === "ml")} />
+    <div class="tiles"><Tiles items={all.filter((p) => p.data.group === "ml")} /></div>
   </section>
 
-  <section>
-    <h2>Research and coursework</h2>
-    <WorkList items={all.filter((p) => p.data.group === "research")} />
-  </section>
-
-  <section class="jobs">
-    <h2>Also</h2>
-    <ul>
-      {otherWork.map((w) => (
-        <li>
-          <a class="row" href={w.href}>
-            <div>
-              <strong>{w.title}</strong>
-              <span>{w.note}</span>
-            </div>
-            <span class="when">Code on GitHub</span>
-          </a>
-        </li>
+  <section class="group w">
+    <h2>Try one yourself</h2>
+    <div class="tiles three">
+      {demos.map((d) => (
+        <article class="tile dark">
+          <h3>{d.title}</h3>
+          <p>{d.note}.</p>
+          <p>{d.result}.</p>
+          <div class="go">
+            <a class="btn" href={d.href} aria-label={`Open the demo: ${d.title}`}>Open the demo</a>
+            <a class="btn two" href={d.repo} aria-label={`Code: ${d.title}`}>Code</a>
+          </div>
+        </article>
       ))}
-    </ul>
+    </div>
+    <p class="small">The patients and orders are invented. The A/B testing demo can take half a minute to wake up.</p>
+  </section>
+
+  <section class="group w">
+    <h2>Research and coursework</h2>
+    <div class="tiles">
+      <Tiles items={all.filter((p) => p.data.group === "research")} />
+      {otherWork.map((w) => (
+        <a class="tile" href={w.href}>
+          <h3>{w.title}</h3>
+          <p>{w.note}</p>
+          <p class="res">Code on GitHub</p>
+        </a>
+      ))}
+    </div>
   </section>
 </Base>

@@ -10,12 +10,12 @@ const range = (d: string) => d.replace("–", "to");
 ---
 
 <Base title="Résumé" description="Résumé of Akshay Patel: experience, projects, education and skills.">
-  <div class="lead">
+  <div class="lead narrow">
     <h1>Résumé</h1>
     <p>{profile.location}</p>
-    {hasPdf && <a class="text more" href="/Akshay_Patel_Resume.pdf" download>Download the PDF</a>}
+    {hasPdf && <a class="btn" style="margin-top:2rem;display:inline-block" href="/Akshay_Patel_Resume.pdf" download>Download the PDF</a>}
   </div>
-  <div class="sections">
+  <div class="prose">
     <h2>Experience</h2>
     <ul class="plain">
       {experience.map((r) => (

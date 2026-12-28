@@ -1,8 +1,7 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import Art from "../../components/Art.astro";
-import WorkList from "../../components/WorkList.astro";
+import Tiles from "../../components/Tiles.astro";
 import { projects } from "../../lib";
 
 export async function getStaticPaths() {
@@ -16,26 +15,25 @@ const { title, summary, lede, metric, metricNote, role, period, repo, stack } = 
 
 <Base title={title} description={summary}>
   <article>
-    <div class="lead pair">
-      <div>
-        <h1>{title}</h1>
-        <p>{lede}</p>
-      </div>
-      <Art name={p.id} />
+    <div class="lead w">
+      <h1>{title}</h1>
+      <p>{lede}</p>
     </div>
-    <dl class="facts">
-      <div class="result"><dt>Result</dt><dd><strong>{metric}</strong>{metricNote}</dd></div>
-      {role && <div><dt>Role</dt><dd>{role}</dd></div>}
-      {period && <div><dt>Where and when</dt><dd>{period}</dd></div>}
-      <div><dt>Built with</dt><dd>{stack.join(", ")}</dd></div>
-      {repo && (
-        <div><dt>Code</dt><dd><a class="text" href={repo}>{repo.replace("https://", "")}</a></dd></div>
-      )}
-    </dl>
-    <div class="sections"><Content /></div>
+    <div class="w">
+      <div class="facts">
+        <p class="result"><strong>{metric}</strong><span>{metricNote}</span></p>
+        <dl>
+          {role && <div><dt>Role</dt><dd>{role}</dd></div>}
+          {period && <div><dt>Where and when</dt><dd>{period}</dd></div>}
+          <div><dt>Built with</dt><dd>{stack.join(", ")}</dd></div>
+          {repo && <div><dt>Code</dt><dd><a href={repo}>On GitHub</a></dd></div>}
+        </dl>
+      </div>
+    </div>
+    <div class="prose"><Content /></div>
   </article>
-  <section class="next">
+  <section class="next w">
     <h2>Next project</h2>
-    <WorkList items={[next]} />
+    <Tiles items={[next]} />
   </section>
 </Base>

@@ -6,20 +6,20 @@ const all = await posts();
 ---
 
 <Base title="Writing">
-  <div class="lead">
+  <div class="lead w">
     <h1>Writing</h1>
     {all.length === 0 && <p>Nothing published yet.</p>}
   </div>
-  <section class="jobs">
-    <ul>
+  <section class="group w">
+    <ul class="tiles">
       {all.map((p) => (
         <li>
-          <a class="row" href={`/writing/${p.id}`}>
+          <a class="tile" href={`/writing/${p.id}`}>
             <div>
-              <strong>{p.data.title}</strong>
-              <span>{p.data.description}</span>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
             </div>
-            <span class="when">{fmtDate(p.data.date)}</span>
+            <p class="res">{fmtDate(p.data.date)}</p>
           </a>
         </li>
       ))}
