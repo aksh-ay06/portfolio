@@ -19,6 +19,8 @@ const projects = defineCollection({
     result: z.string(),
     date: z.coerce.date(),
     order: z.number(),
+    /** False keeps the page but leaves it off the Work page and "Next project". */
+    listed: z.boolean().default(true),
     featured: z.boolean().default(false),
     repo: z.string().url().optional(),
     role: z.string().optional(),

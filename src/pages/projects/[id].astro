@@ -6,7 +6,8 @@ import { projects } from "../../lib";
 
 export async function getStaticPaths() {
   const all = await projects();
-  return all.map((p, i) => ({ params: { id: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
+  const listed = all.filter((p) => p.data.listed);
+  return all.map((p, i) => ({ params: { id: p.id }, props: { p, next: all.slice(i + 1).find((n) => n.data.listed) ?? listed[0] } }));
 }
 const { p, next } = Astro.props;
 const { Content } = await render(p);

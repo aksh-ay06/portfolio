@@ -4,7 +4,7 @@ import Tiles from "../../components/Tiles.astro";
 import { demos, otherWork } from "../../data/profile";
 import { projects } from "../../lib";
 
-const all = await projects();
+const all = (await projects()).filter((p) => p.data.listed);
 ---
 
 <Base title="Projects" description="Machine learning projects by Akshay Patel.">
