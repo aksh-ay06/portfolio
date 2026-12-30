@@ -1,6 +1,9 @@
+import { existsSync } from "node:fs";
 import type { APIRoute } from "astro";
 import { demos, education, experience, otherWork, profile, skills } from "../data/profile";
 import { posts, projects } from "../lib";
+
+const hasPdf = existsSync("public/Akshay_Patel_Resume.pdf");
 
 /** A plain-text guide to the site for AI assistants. Projects, posts and jobs are picked up on their own. */
 export const GET: APIRoute = async ({ site }) => {
@@ -38,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
         `- Home: ${url("/")}`,
         `- Projects (${url("/projects")}): what was built, what it was measured against, and what didn't work`,
         `- About (${url("/about")}): the path from a village in India to machine learning`,
-        `- Résumé (${url("/resume")}): experience, education and skills. PDF: ${url("/Akshay_Patel_Resume.pdf")}`,
+        `- Résumé (${url("/resume")}): experience, education and skills.${hasPdf ? ` PDF: ${url("/Akshay_Patel_Resume.pdf")}` : ""}`,
       ].join("\n"),
     ],
     [
