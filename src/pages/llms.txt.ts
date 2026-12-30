@@ -48,11 +48,11 @@ export const GET: APIRoute = async ({ site }) => {
       "Demos to try in the browser",
       demos.map((d) => `- ${d.title} (${d.href}): ${d.note}. Result: ${d.result}. Code: ${d.repo}`).join("\n"),
     ],
-    ["Machine learning and AI projects", list("ml")],
     [
-      "Research and coursework",
-      [list("research"), ...otherWork.map((w) => `- ${w.title} (${w.href}): ${w.note}.`)].join("\n"),
+      "Machine learning and AI projects",
+      [list("ml"), ...otherWork.map((w) => `- ${w.title} (${w.href}): ${w.note}.`)].join("\n"),
     ],
+    ["Research and coursework", list("research")],
     ...(writing.length
       ? ([
           [

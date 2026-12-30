@@ -4,7 +4,7 @@ tagline: "Predicts county diabetes rates from local food data"
 metric: "R² of 0.62"
 metricNote: "about 2,500 counties"
 group: research
-summary: "Nested cross-validation, PCA and clustering, and bootstrap stability checks on 300+ USDA Food Environment Atlas indicators for about 2,500 U.S. counties."
+summary: "Nested cross-validation, PCA and clustering, and bootstrap stability checks on about 300 USDA Food Environment Atlas indicators for about 2,500 U.S. counties."
 lede: "A team project for IE 593 (Machine Learning) at West Virginia University. We used about 300 county-level food environment indicators to predict food insecurity, diabetes prevalence and obesity hotspots, then grouped counties by profile. The scores came out very high in two of the three tasks, and most of this write-up is about why."
 result: "Diabetes R² 0.62 (nested-CV RMSE 1.02 pts). Food insecurity R² 0.99 and obesity ROC-AUC 1.00, both explained by what the features already contain"
 date: 2025-12-11
@@ -50,7 +50,7 @@ I used nested cross-validation: a 3-fold grid search inside each of 5 outer fold
 | Diabetes | Gradient boosting (same settings) | RMSE 1.016 ± 0.056 | R² 0.617, MAE 0.81 |
 | Obesity hotspot | Logistic regression (C = 1) | ROC-AUC 0.9995, PR-AUC 0.997 | 503/503 correct |
 
-Gradient boosting beat the random forest on both regressions, but only by about 3%, which is within one fold's standard deviation.
+Gradient boosting beat the random forest on both regressions, but only by about 3 to 5%, which is within one fold's standard deviation.
 
 ## Why two of the scores are too good
 

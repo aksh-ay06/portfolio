@@ -6,7 +6,7 @@ metricNote: "synthetic forms, 24% cheaper"
 group: ml
 home: true
 summary: "Turns OCR'd claim forms and supply invoices into schema-validated JSON through a rules → Haiku → Opus cascade. Fields are accepted only on checks the code can verify, and anything left unresolved goes to a reviewer."
-lede: "Payers still receive many claim forms and invoices as scans. This pipeline reads the OCR text into typed JSON, sends only the fields it cannot verify to a stronger model, and routes what no tier can settle to a human reviewer, whose corrections become evaluation data."
+lede: "Payers still receive many claim forms and invoices as scans. This pipeline reads the OCR text into typed JSON, calls a stronger model only when some fields can't be verified, and routes what no tier can settle to a human reviewer, whose corrections become evaluation data."
 result: "98.4% field accuracy on held-out documents, matching Opus alone at 24% lower cost; 68% of documents processed with no human review"
 date: 2026-12-13
 order: 3
@@ -48,7 +48,7 @@ No public set of labelled claim forms exists, so documents come from a seeded ge
 | Opus 5.5 | 98.4% | 0.8% | 4.2% | 70.0% | 91.7% | $0.0098 |
 | **Cascade** | **98.4%** | **0.7%** | 4.3% | 68.3% | **95.0%** | $0.0074 |
 
-**Choosing between Haiku and the cascade.** Haiku alone costs about 25 times less ($0.30 per thousand documents against $7.40) and is already 97.4% accurate. What the cascade buys is fewer wrong values entering adjudication unreviewed (0.7% of accepted fields against 1.2%) and more documents that produce valid JSON (95.0% against 86.7%). Whether that is worth the difference depends on what a wrong accepted value costs downstream. Against Opus on every page, the cascade matches accuracy at 24% lower cost on held-out documents, 45% on the development set and 79% on clean scans.
+**Choosing between Haiku and the cascade.** Haiku alone costs about 25 times less ($0.30 per thousand documents against $7.40) and is already 97.4% accurate. What the cascade buys is fewer wrong values entering adjudication unreviewed (0.7% of accepted fields against 1.2%) and more documents that produce valid JSON (95.0% against 86.7%). Whether that is worth the difference depends on what a wrong accepted value costs downstream. Against Opus on every page, the cascade matches accuracy at 24% lower cost on held-out documents, 56% on the clean scans among them, and 45% on the development set.
 
 Every model response from the live run is recorded, so CI re-scores every strategy without an API key. The full evaluation, all strategies on both sets, cost $2.34.
 
