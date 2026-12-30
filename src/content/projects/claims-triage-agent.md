@@ -1,13 +1,13 @@
 ---
 title: "Claims triage agent"
 tagline: "Researches stuck insurance claims and proposes one action"
-metric: "88 of 90 correct"
-metricNote: "synthetic claims; rules got 45"
+metric: "86 of 90 correct"
+metricNote: "synthetic claims; rules got 46"
 group: ml
 home: true
 summary: "An LLM agent for a payer's pended-claims queue. It reviews the claim, the member's history, the provider and Medicare coverage, and proposes one action with cited evidence. No action takes effect until a person approves it."
 lede: "When a claim fails an automated edit, an examiner has to pull the member's history, check the provider and look up coverage before deciding what to do. This agent does that research and proposes a single action (pay, deny, request records, clinical review or SIU referral) with the evidence behind it. It has no ability to change a claim."
-result: "29, 29 and 30 of 30 claims correct on three held-out sets, against 12–17 of 30 for a rules baseline, with no wrong payments or denials"
+result: "86 of 90 held-out claims correct with one wrong payment, against 46 for a rules baseline. After two labels were corrected, 88 of 90 with none"
 date: 2026-12-13
 order: 1
 featured: true
@@ -33,18 +33,18 @@ The design follows from that. The agent's output is a recommendation a reviewer 
 
 Before any held-out run I reviewed all 130 labels and fixed the rules for judgment calls: missing documentation means requesting records rather than denying; an excluded provider means an SIU referral; contradictory records go to clinical review. The baseline applies structured edits and coverage thresholds without an LLM.
 
-| Held-out set (30 claims) | Prompt v2 | Prompt v1 | Rules |
-|---|---|---|---|
-| heldout | — | 24/30 | 14/30 |
-| heldout2 | **29/30** | 20/30 | 12/30 |
-| heldout3 | **29/30** | 22/30 | 17/30 |
-| heldout4 | **30/30** | 20/30 | 16/30 |
+| Held-out set (30 claims) | v2, labels as frozen | v2, corrected labels | v1, corrected labels | Rules, corrected labels |
+|---|---|---|---|---|
+| heldout | — | — | 24/30 | 14/30 |
+| heldout2 | **29/30** | 29/30 | 20/30 | 12/30 |
+| heldout3 | **28/30** | 29/30 | 22/30 | 17/30 |
+| heldout4 | **29/30** | 30/30 | 20/30 | 16/30 |
 
 Prompt v2 adds three general rules drawn from v1's errors. It was not scored on the first set, which it was derived from, but on new, harder scenarios rather than a reseeded copy of the originals. Each prompt ran once per set. On contradictory-record claims it went from 0/6 to 6/6.
 
-Four labels were corrected after runs, each because it contradicted a rule I had set before the runs. Two of those corrections raised v2's score (heldout3 from 28 to 29, heldout4 from 29 to 30); the decision log records each one.
+Four labels were corrected after runs, each because it contradicted a rule I had set before the runs. Two of those corrections raised v2's score (heldout3 from 28 to 29, heldout4 from 29 to 30), and the first also removed its one wrong payment. The frozen-label column is the held-out result; the decision log records each correction.
 
-**Model comparison** on the 90 claims of heldout2–4:
+**Model comparison** on the 90 claims of heldout2–4, scored on the corrected labels:
 
 | Model | Correct | Wrong pays | Wrong denies | Cost / claim | p50 |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ Four labels were corrected after runs, each because it contradicted a rule I had
 | Sonnet 5.5 | 86/90 | 1 | 2 | $0.030 | 6.3 s |
 | Haiku 5.5 | 85/90 | 0 | 0 | $0.018 | 11.7 s |
 
-Opus remains the default. Haiku's errors were all cautious (records requests or routing instead of a payment or denial), which makes it the lowest-cost safe option if extra records requests are acceptable. Sonnet's errors included two wrong denials. With 90 claims, a difference of one or two is within noise.
+On the frozen labels Opus and Sonnet tie at 86/90 and Haiku gets 83/90, with one wrong payment each. Opus remains the default. Haiku's errors were all cautious (records requests or routing instead of a payment or denial), which makes it the lowest-cost safe option if extra records requests are acceptable. Sonnet's errors included two wrong denials. With 90 claims, a difference of one or two is within noise.
 
 
 ## Limitations
