@@ -15,7 +15,16 @@ const all = (await projects()).filter((p) => p.data.listed);
 
   <section class="group w">
     <h2>Machine learning and AI</h2>
-    <div class="tiles"><Tiles items={all.filter((p) => p.data.group === "ml")} /></div>
+    <div class="tiles">
+      <Tiles items={all.filter((p) => p.data.group === "ml")} />
+      {otherWork.map((w) => (
+        <a class="tile" href={w.href}>
+          <h3>{w.title}</h3>
+          <p>{w.note}</p>
+          <p class="res">Code on GitHub</p>
+        </a>
+      ))}
+    </div>
   </section>
 
   <section class="group w">
@@ -40,13 +49,6 @@ const all = (await projects()).filter((p) => p.data.listed);
     <h2>Research and coursework</h2>
     <div class="tiles">
       <Tiles items={all.filter((p) => p.data.group === "research")} />
-      {otherWork.map((w) => (
-        <a class="tile" href={w.href}>
-          <h3>{w.title}</h3>
-          <p>{w.note}</p>
-          <p class="res">Code on GitHub</p>
-        </a>
-      ))}
     </div>
   </section>
 </Base>

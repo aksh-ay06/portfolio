@@ -2,13 +2,13 @@
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import approve from "../assets/approve.jpg";
-import trip from "../assets/trip.jpg";
+import review from "../assets/extraction-review.png";
 import { profile } from "../data/profile";
 ---
 
 <Base home>
 <section class="hero w"><h1>I’m Akshay.<br>I like to solve your problems.</h1><p>I’m a data scientist and machine learning engineer in Boston. I build tools that help people decide, and I test them before anyone relies on them.</p><div class="cta"><a class="btn" href="#think">How I think</a><a class="btn two" href={profile.calendly} data-book>Coffee chat</a></div>
-<figure class="shot"><div class="frame"><Image src={trip} alt="The Boston trip planner: a day of five stops with times and walks on the left, and the route drawn on a city map on the right" widths={[900, 1400, 2000, 2720]} sizes="(max-width: 800px) 160vw, 84rem" loading="eager" fetchpriority="high" /></div><figcaption>My Boston trip planner fits each day around the weather, opening hours and the train.</figcaption></figure></section>
+<figure class="shot"><div class="frame"><Image src={review} alt="The claims review screen: a scanned claim form on the left, and on the right the six fields the models could not settle, each with the reason it needs a person" widths={[900, 1400, 2100]} sizes="(max-width: 800px) 160vw, 84rem" loading="eager" fetchpriority="high" /></div><figcaption>My claims reader fills in what it can verify and hands the rest to a person, with the reason. This claim is invented.</figcaption></figure></section>
 
 <section class="me w"><p>Most of my big choices came with limits. I took a place at NIT Bhopal over the subject I wanted, then chose the master’s I could get funded.</p><p>It taught me to begin with what’s actually available: the money, the data, the time. I still work that way.</p></section>
 
@@ -32,5 +32,5 @@ import { profile } from "../data/profile";
 <li><a href="/projects/arxiv-rag"><h3>Research paper search</h3><p>Answers questions about new AI papers and cites its sources.</p></a></li>
 <li><a href="/projects/llm-gateway"><h3>LLM gateway</h3><p>Keeps AI apps running when a provider fails.</p></a></li>
 <li><a href="https://github.com/aksh-ay06/medical-qa-calibration"><h3>Does a model know when it’s unsure?</h3><p>On familiar medical questions, yes. On harder ones, no.</p></a></li>
-<li><a href="/resume"><h3>Nine energy audits</h3><p>Found over $150,000 a year in savings for manufacturers in West Virginia.</p></a></li></ul></section>
+<li><a href="https://github.com/aksh-ay06/finetuning"><h3>LoRA from scratch</h3><p>Matched full fine-tuning at about 92% accuracy, with 3.5 times less GPU memory.</p></a></li></ul></section>
 </Base>
