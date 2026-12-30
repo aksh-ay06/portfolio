@@ -65,7 +65,7 @@ export const education = [
 ];
 
 export const skills: [string, string][] = [
-  ["ML and statistics", "PyTorch, scikit-learn, LightGBM, XGBoost, statsmodels, SHAP; learning to rank, LoRA fine-tuning, causal inference, survey statistics, A/B testing"],
+  ["ML and statistics", "PyTorch, scikit-learn, LightGBM, XGBoost, samplics, SHAP; learning to rank, LoRA fine-tuning, causal inference, survey statistics, A/B testing"],
   ["Retrieval and LLMs", "hybrid search (BM25, k-NN, RRF), FAISS, OpenSearch, RAG, LangGraph, Langfuse"],
   ["MLOps and data", "MLflow, Airflow, Prefect, dbt, PySpark, FastAPI, Docker, Prometheus"],
   ["Languages and stores", "Python, SQL, R; PostgreSQL, BigQuery, Redis"],
@@ -84,7 +84,7 @@ export const demos = [
   {
     title: "Approve or escalate",
     note: "Approves a treatment request or sends it to a clinician, and never denies one",
-    result: "Wrongly approved 2 of 90 bad requests, against 7 for one model alone",
+    result: "In its second test, wrongly approved 2 of 90 bad requests, against 7 for one model alone",
     href: "https://aksh-ay06.github.io/approve-or-escalate/",
     repo: "https://github.com/aksh-ay06/approve-or-escalate",
   },
@@ -99,7 +99,7 @@ export const demos = [
 
 /** Smaller projects with no write-up; listed with a link to the code. */
 export const otherWork = [
-  { title: "Does a model know when it’s unsure?", note: "Recalibrating a model’s confidence cut its error from 0.136 to 0.021 on familiar medical questions, but raised it from 0.233 to 0.412 on harder ones", href: "https://github.com/aksh-ay06/medical-qa-calibration" },
+  { title: "Does a model know when it’s unsure?", note: "Recalibrating a model’s confidence cut its calibration error from 0.136 to 0.021 on familiar medical questions, but raised it from 0.233 to 0.412 on harder ones", href: "https://github.com/aksh-ay06/medical-qa-calibration" },
   { title: "LoRA from scratch", note: "Matched full fine-tuning at about 92% accuracy on a small language model, with 3.5 times less peak GPU memory", href: "https://github.com/aksh-ay06/finetuning" },
   { title: "ML monitoring and drift detection", note: "Watches a taxi fare model for drift, retrains it, and swaps in the new model only if it’s better", href: "https://github.com/aksh-ay06/Production-ML-Monitoring-Drift-Detection-System" },
 ];

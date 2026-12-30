@@ -44,6 +44,6 @@ Each paper lists the groups allowed to read it. Filtering only the keyword half 
 
 - **Near misses fool it.** I removed the right papers for 75 questions, and the relevance check caught only 12. In a closer look at 10 questions like these, the full system gave a wrong answer to 5.
 - **The model is small.** At 1B parameters, it's the main source of wrong answers.
-- **It's slow without a GPU.** A first answer from abstracts takes about 25 seconds, and one from full papers took 74 to 116.
+- **It's slow without a GPU.** A first answer from abstracts takes about 25 seconds, and three from full papers took 70, 95 and 167.
 
 Next, I'd use a larger model and check that each cited passage supports its claim.

@@ -42,7 +42,7 @@ Before any held-out run I reviewed all 130 labels and fixed the rules for judgme
 
 Prompt v2 adds three general rules drawn from v1's errors. It was not scored on the first set, which it was derived from, but on new, harder scenarios rather than a reseeded copy of the originals. Each prompt ran once per set. On contradictory-record claims it went from 0/6 to 6/6.
 
-Four labels were corrected after runs, each because it contradicted a rule I had set before the runs. Two of those corrections raised v2's score (heldout3 from 28 to 29, heldout4 from 29 to 30), and the first also removed its one wrong payment. The frozen-label column is the held-out result; the decision log records each correction.
+Four labels were corrected after runs, each because it contradicted a rule I had set before the runs. Two of those corrections raised v2's score (heldout3 from 28 to 29, heldout4 from 29 to 30), and the first also removed its one wrong payment. On the frozen labels the rules baseline got 46 of 90, and 45 after the corrections. The frozen-label column is the held-out result; the decision log records each correction.
 
 **Model comparison** on the 90 claims of heldout2–4, scored on the corrected labels:
 
